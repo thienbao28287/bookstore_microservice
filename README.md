@@ -47,3 +47,4 @@ Kết quả build nằm trong `dist/`. Dùng `npm run preview` để xem bản b
 | `src/styles` | CSS dùng chung khi cần |
 | `src/types` | Kiểu dữ liệu dùng chung |
 | `src/utils` | Hàm tiện ích dùng chung |
+# bookstore_microservice
