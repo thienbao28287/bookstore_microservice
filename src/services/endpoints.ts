@@ -6,7 +6,17 @@ export const ENDPOINTS = {
     LOGOUT: '/api/v1/auth/logout',
   },
   PRODUCTS: {
-    LIST: '/products',
-    DETAIL: (id: string | number) => `/products/${encodeURIComponent(id)}`,
+    LIST: '/api/v1/books',
+    DETAIL: (id: string | number): string => `/api/v1/books/${encodeURIComponent(id)}`,
+    REVIEWS: (id: number): string => `/api/v1/books/${id}/reviews`,
+    CATEGORIES: '/api/v1/categories',
+    COLLECTIONS: '/api/v1/collections',
+    COLLECTION_BOOKS: (id: number): string => `/api/v1/collections/${id}/books`,
+  },
+  SHOPPING: {
+    CART: '/api/v1/cart',
+    ITEMS: '/api/v1/cart/items',
+    FAVORITES: '/api/v1/favorites',
+    FAVORITE: (id: number): string => `/api/v1/favorites/${id}`,
   },
 } as const
