@@ -861,6 +861,43 @@
   @media (max-width: 1199px) {
     .store-layout .catalog-results .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+  .book-details .detail-info {
+    max-width: 70rem;
+    margin: var(--space-4) auto var(--space-5);
+    gap: 5vw;
+  }
+  .book-details .book-options { gap: var(--field-padding); }
+  .book-details .book-price { gap: var(--space-3); }
+  .book-details .book-price .text-hero { font-size: var(--space-5); }
+  .book-details .book-price del { font-size: 1.125rem; }
+  .detail-cover { display: grid; justify-items: center; }
+  .detail-cover > * { width: min(100%, 27.5rem); }
+  .detail-cover .book-cover { background: transparent; aspect-ratio: 1; mix-blend-mode: multiply; }
+  .book-specs > div {
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    gap: var(--space-2);
+    padding-block: 0.375rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .book-specs dt { color: var(--color-text-muted); }
+  .detail-actions .btn { min-height: var(--space-7); padding-inline: var(--space-4); }
+  .detail-actions .btn:first-child { flex: 1; max-width: 20rem; }
+  .detail-notes { display: grid; gap: var(--space-4); }
+  .detail-notes:has(> :nth-child(2)) { grid-template-columns: 1.9fr 1fr; }
+  .detail-notes .card { padding: var(--space-4); }
+  .book-description { white-space: pre-line; margin-top: var(--space-4); line-height: var(--leading-relaxed); }
+  .author-book {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--space-3);
+    align-items: center;
+    margin-top: var(--space-3);
+  }
+  .author-book .cover-fallback { font-size: var(--text-micro); padding: var(--space-1); }
+
+  .author-book .book-cover { aspect-ratio: 1; }
+
     .catalog { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
     .catalog-sidebar {
       position: static;
@@ -885,8 +922,18 @@
     .book-grid .book-price { gap: var(--space-1); }
     .book-grid .book-price strong { font-size: var(--text-body); }
     .book-grid .book-price del { font-size: 0.75rem; }
+    .detail-notes:has(> :nth-child(2)) { grid-template-columns: 1fr; }
     .catalog-results .shelf-heading .option-row { min-width: 9rem; }
     .catalog-results .shelf-heading h1 { font-size: var(--text-body-large); }
+    .book-details .detail-info { gap: var(--space-3); }
+    .book-details .book-options { gap: var(--space-2); }
+    .book-details .book-price .text-hero { font-size: var(--text-heading); }
+    .book-specs > div { font-size: var(--text-small); }
+    .detail-cover > * { max-width: 11rem; }
+    .detail-actions { gap: var(--space-2); }
+    .detail-actions .btn { width: auto; padding-inline: var(--field-padding); font-size: var(--text-small); }
+    .detail-actions .btn:first-child { max-width: none; }
+    .detail-notes .card { padding: var(--space-3); }
   .auth-layout {
     min-height: 100dvh;
   }
