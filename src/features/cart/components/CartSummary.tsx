@@ -55,12 +55,13 @@ function CartLine({ item, busy, onChange, onRemove, onClose }: CartLineProps): R
 
 interface CartSummaryProps {
   initial: Cart
+  onCountChange: (count: number) => void
   note: string
   onNoteChange: (note: string) => void
   onClose: () => void
 }
 
-export function CartSummary({ initial, note, onNoteChange, onClose }: CartSummaryProps): ReactNode {
+export function CartSummary({ initial, onCountChange, note, onNoteChange, onClose }: CartSummaryProps): ReactNode {
   const [cart, setCart] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -88,6 +89,7 @@ export function CartSummary({ initial, note, onNoteChange, onClose }: CartSummar
         ? await removeFromCart(bookId)
         : await updateCartItem(bookId, quantity)
       setCart(updated)
+      onCountChange(updated.totalQuantity)
       if (!updated.items.length) onNoteChange('')
     } catch (cause: unknown) {
       setError(axios.isAxiosError(cause) && cause.response?.status === 409

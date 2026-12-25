@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faMagnifyingGlass, faCartShopping, faUser, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
 import { faHeart } from '@fortawesome/free-regular-svg-icons'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useSelector } from 'react-redux'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
@@ -16,6 +16,7 @@ import { useRequest } from '../hooks/useRequest'
 import { HomePage } from './HomePage'
 import { BookDetailPage } from './BookDetailPage'
 import { logout } from '../features/auth/services/authService'
+import { getCart } from '../features/cart/services/shoppingService'
 import { ShoppingPanel } from '../features/cart/components/ShoppingPanel'
 import { getCategories, getCollections } from '../features/books/services/bookService'
 import type { Category } from '../features/books/services/bookService'
@@ -50,6 +51,15 @@ export function Storefront(): ReactNode {
   const categories = useRequest(getCategories)
   const collections = useRequest(getCollections)
   const [panel, setPanel] = useState<'cart' | 'favorites' | null>(null)
+  const [cartCount, setCartCount] = useState<number | null>(null)
+  const userId = user?.id
+  const loadCartCount = useCallback(async (signal: AbortSignal): Promise<number> => {
+    if (userId === undefined) return 0
+    const cart = await getCart(signal)
+    return cart.totalQuantity
+  }, [userId])
+  const initialCount = useRequest(loadCartCount)
+  const count = cartCount ?? initialCount.data ?? 0
   const [note, setNote] = useState('')
   const [logoutError, setLogoutError] = useState(false)
   const [favoritesVersion, setFavoritesVersion] = useState(0)
@@ -75,6 +85,7 @@ export function Storefront(): ReactNode {
   }
 
   async function handleLogout(): Promise<void> {
+    setCartCount(null)
     setNote('')
     setLogoutError(false)
     setFavoritesVersion(favoritesVersion + 1)
@@ -109,7 +120,7 @@ export function Storefront(): ReactNode {
         <div className="actions store-actions">
           <Button variant="outline" label="Sách yêu thích" onClick={(): void => openPanel('favorites')}><FontAwesomeIcon icon={faHeart} /></Button>
           {account}
-          <Button variant="outline" label="Giỏ hàng" onClick={(): void => openPanel('cart')}><FontAwesomeIcon icon={faCartShopping} /> <span>Giỏ hàng</span></Button>
+          <Button variant="outline" label={"Giỏ hàng, " + count + " cuốn"} onClick={(): void => openPanel('cart')}><FontAwesomeIcon icon={faCartShopping} /> <span className="cart-count" aria-hidden="true">{count}</span></Button>
         </div>
       )}
     >
@@ -119,7 +130,7 @@ export function Storefront(): ReactNode {
       {id === undefined
         ? <HomePage categories={categories.data ?? []} collections={collections.data ?? []} />
         : <BookDetailPage key={id} id={id} favoritesVersion={favoritesVersion} />}
-      {panel && user && <ShoppingPanel panel={panel} note={note} onNoteChange={setNote} onClose={(): void => {
+      {panel && user && <ShoppingPanel panel={panel} onCountChange={setCartCount} note={note} onNoteChange={setNote} onClose={(): void => {
         if (panel === 'favorites') setFavoritesVersion(favoritesVersion + 1)
         setPanel(null)
       }} />}

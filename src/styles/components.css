@@ -690,6 +690,29 @@
   .store-actions .btn:first-child { font-size: var(--text-body-large); border: none; padding: var(--space-1); }
   .store-actions a { display: flex; align-items: center; gap: var(--space-2); }
   .store-actions > span { max-width: 10rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .store-layout .store-actions .btn:has(.cart-count) {
+    position: relative;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: var(--space-1);
+    border: none;
+    font-size: var(--text-body-large);
+  }
+
+  .cart-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: var(--field-label-size);
+    padding: var(--space-1);
+    border-radius: var(--radius-button);
+    background: var(--color-error);
+    color: var(--color-on-dark);
+    font-size: var(--text-micro);
+    line-height: 1;
+    transform: translate(25%, -25%);
+  }
+
   .store-layout .store-links {
     grid-column: 1 / -1;
     justify-content: center;
@@ -1038,7 +1061,6 @@
   }
 
   @media (max-width: 375px) {
-    .store-layout .store-actions .btn span { display: none; }
     .store-layout .store-brand { width: var(--touch-target); }
     .store-layout .store-brand img { width: var(--space-9); }
   }

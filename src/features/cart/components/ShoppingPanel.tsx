@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../../components/ui/Button'
@@ -17,6 +17,7 @@ export type Panel = 'favorites' | 'cart'
 interface ShoppingPanelProps {
   panel: Panel
   note: string
+  onCountChange: (count: number) => void
   onNoteChange: (note: string) => void
   onClose: () => void
 }
@@ -69,10 +70,13 @@ function FavoritesPanel({ onClose }: { onClose: () => void }): ReactNode {
   )
 }
 
-export function ShoppingPanel({ panel, note, onNoteChange, onClose }: ShoppingPanelProps): ReactNode {
+export function ShoppingPanel({ panel, note, onNoteChange, onCountChange, onClose }: ShoppingPanelProps): ReactNode {
   const load = useCallback((signal: AbortSignal): ReturnType<typeof getCart> | Promise<null> =>
     panel === 'cart' ? getCart(signal) : Promise.resolve(null), [panel])
   const result = useRequest(load)
+  useEffect((): void => {
+    if (result.data) onCountChange(result.data.totalQuantity)
+  }, [result.data, onCountChange])
 
   if (panel === 'favorites') return <FavoritesPanel onClose={onClose} />
   return (
@@ -80,7 +84,7 @@ export function ShoppingPanel({ panel, note, onNoteChange, onClose }: ShoppingPa
       {result.error && <Status state="error" message="Không thể tải giỏ hàng." onRetry={result.retry} />}
       {!result.data && !result.error && <Status state="loading" message="Đang tải giỏ hàng…" />}
       {result.data && (
-        <CartSummary initial={result.data} note={note}
+        <CartSummary initial={result.data} note={note} onCountChange={onCountChange}
           onNoteChange={onNoteChange} onClose={onClose} />
       )}
     </Modal>
