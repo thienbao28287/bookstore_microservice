@@ -24,11 +24,12 @@ export function Badge({ children, tone = 'neutral' }: BadgeProps): ReactNode {
 
 interface ModalProps {
   title: string
+  className?: string
   children: ReactNode
   onClose: () => void
 }
 
-export function Modal({ title, children, onClose }: ModalProps): ReactNode {
+export function Modal({ title, children, onClose, className = '' }: ModalProps): ReactNode {
   const dialog = useRef<HTMLDialogElement>(null)
 
   useLayoutEffect((): (() => void) => {
@@ -60,10 +61,10 @@ export function Modal({ title, children, onClose }: ModalProps): ReactNode {
 
   return (
     <div className="dialog-overlay">
-      <dialog open className="modal ui-dialog" ref={dialog} aria-label={title} aria-modal="true" onKeyDown={handleKey}>
+      <dialog open className={'modal ui-dialog ' + className} ref={dialog} aria-label={title} aria-modal="true" onKeyDown={handleKey}>
         <header>
           <h2>{title}</h2>
-          <Button variant="dark-outline" label="Đóng" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
+          <Button variant={className ? 'light-outline' : 'dark-outline'} label="Đóng" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
         </header>
         {children}
       </dialog>

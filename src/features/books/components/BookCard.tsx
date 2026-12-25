@@ -11,7 +11,7 @@ import { formatPrice } from '../../../utils/formatPrice'
 import type { Book } from '../services/bookService'
 export type { Book } from '../services/bookService'
 
-export function BookCover({ book }: { book: Book }): ReactNode {
+export function BookCover({ book }: { book: Pick<Book, 'imageUrl' | 'title'> }): ReactNode {
   const [broken, setBroken] = useState(false)
   if (!book.imageUrl || broken) return <span className="cover-fallback">{book.title}</span>
   return <img className="book-cover" src={book.imageUrl} alt={book.title}
