@@ -50,6 +50,7 @@ export function Storefront(): ReactNode {
   const categories = useRequest(getCategories)
   const collections = useRequest(getCollections)
   const [panel, setPanel] = useState<'cart' | 'favorites' | null>(null)
+  const [note, setNote] = useState('')
   const [logoutError, setLogoutError] = useState(false)
   const [favoritesVersion, setFavoritesVersion] = useState(0)
   const query = params.get('q') ?? ''
@@ -74,6 +75,7 @@ export function Storefront(): ReactNode {
   }
 
   async function handleLogout(): Promise<void> {
+    setNote('')
     setLogoutError(false)
     setFavoritesVersion(favoritesVersion + 1)
     try {
@@ -117,7 +119,7 @@ export function Storefront(): ReactNode {
       {id === undefined
         ? <HomePage categories={categories.data ?? []} collections={collections.data ?? []} />
         : <BookDetailPage key={id} id={id} favoritesVersion={favoritesVersion} />}
-      {panel && user && <ShoppingPanel panel={panel} onClose={(): void => {
+      {panel && user && <ShoppingPanel panel={panel} note={note} onNoteChange={setNote} onClose={(): void => {
         if (panel === 'favorites') setFavoritesVersion(favoritesVersion + 1)
         setPanel(null)
       }} />}

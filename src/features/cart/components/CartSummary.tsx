@@ -1,50 +1,144 @@
-import type { ReactNode } from 'react'
+import { faArrowLeft, faTrashCan } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import axios from 'axios'
+import { useLayoutEffect, useRef, useState } from 'react'
+import type { ChangeEvent, ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import { Button } from '../../../components/ui/Button'
 import { Quantity } from '../../../components/ui/Controls'
+import { Notice, Status } from '../../../components/ui/Feedback'
+import { Badge } from '../../../components/ui/Surfaces'
+import { ROUTES } from '../../../constants/routes'
 import { formatPrice } from '../../../utils/formatPrice'
-
-export interface CartItem {
-  id: number
-  description: string
-  quantity: number
-  unitPrice: number
-  stock?: number
-}
+import { BookCover } from '../../books/components/BookCard'
+import { MAX_CART_QUANTITY, removeFromCart, updateCartItem } from '../services/shoppingService'
+import type { Cart, CartItem } from '../services/shoppingService'
 
 interface CartLineProps {
   item: CartItem
+  busy: boolean
   onChange: (quantity: number) => void
   onRemove: () => void
+  onClose: () => void
 }
 
-export function CartLine({ item, onChange, onRemove }: CartLineProps): ReactNode {
+function CartLine({ item, busy, onChange, onRemove, onClose }: CartLineProps): ReactNode {
+  const listPrice = item.listPrice ?? item.price
+  const discount = listPrice > item.price ? Math.round((1 - item.price / listPrice) * 100) : 0
+  const max = Math.min(item.stock, MAX_CART_QUANTITY)
   return (
-    <div className="cart-line">
-      <p>{item.description}</p>
-      <div className="cart-line-controls">
-        <Quantity value={item.quantity} max={item.stock} onChange={onChange} />
-        <strong>{formatPrice(item.unitPrice * item.quantity)}</strong>
-        <button type="button" className="remove-line" aria-label={'Remove ' + item.description} onClick={onRemove}>
-          Remove
-        </button>
+    <div className="cart-row">
+      <Link className="cart-book" to={ROUTES.book(item.bookId)} onClick={onClose}>
+        <BookCover book={item} />
+        <div>
+          <strong>{item.title}</strong>
+          <p className="book-author">{item.author}</p>
+          {!item.available && <Badge tone="warning">{item.note || 'Sách hiện không khả dụng'}</Badge>}
+        </div>
+      </Link>
+      <div className="book-price">
+        <strong>{formatPrice(item.price)}</strong>
+        {listPrice > item.price && (
+          <>
+            <del>{formatPrice(listPrice)}</del>
+            {discount > 0 && <Badge tone="success">−{discount}%</Badge>}
+          </>
+        )}
       </div>
+      <Quantity value={item.quantity} max={max} disabled={busy || !item.available} onChange={onChange} />
+      <strong className="order-total">{formatPrice(item.lineTotal)}</strong>
+      <button type="button" className="remove-line" disabled={busy} aria-label={'Xóa ' + item.title}
+        onClick={onRemove}><FontAwesomeIcon icon={faTrashCan} /></button>
     </div>
   )
 }
 
-interface OrderSummaryProps {
-  subtotal: number
-  shippingFee: number
-  discount: number
-  total: number
+interface CartSummaryProps {
+  initial: Cart
+  note: string
+  onNoteChange: (note: string) => void
+  onClose: () => void
 }
 
-export function OrderSummary({ subtotal, shippingFee, discount, total }: OrderSummaryProps): ReactNode {
+export function CartSummary({ initial, note, onNoteChange, onClose }: CartSummaryProps): ReactNode {
+  const [cart, setCart] = useState(initial)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const previousControl = useRef<HTMLElement | null>(null)
+  const continueButton = useRef<HTMLButtonElement>(null)
+  const savings = cart.items.reduce((sum: number, item: CartItem): number =>
+    sum + Math.max(0, (item.listPrice ?? item.price) - item.price) * item.quantity, 0)
+
+  useLayoutEffect((): void => {
+    if (busy || !previousControl.current) return
+    if (document.activeElement === document.body) {
+      previousControl.current.focus()
+      if (document.activeElement === document.body) continueButton.current?.focus()
+    }
+    previousControl.current = null
+  }, [busy])
+
+  async function changeItem(bookId: number, quantity?: number): Promise<void> {
+    if (busy) return
+    previousControl.current = document.querySelector<HTMLElement>(':focus')
+    setBusy(true)
+    setError('')
+    try {
+      const updated = quantity === undefined
+        ? await removeFromCart(bookId)
+        : await updateCartItem(bookId, quantity)
+      setCart(updated)
+      if (!updated.items.length) onNoteChange('')
+    } catch (cause: unknown) {
+      setError(axios.isAxiosError(cause) && cause.response?.status === 409
+        ? 'Tồn kho đã thay đổi. Vui lòng mở lại giỏ hàng để kiểm tra.'
+        : 'Không thể cập nhật giỏ hàng. Vui lòng thử lại.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const continueShopping = (
+    <button type="button" className="cart-continue" ref={continueButton} onClick={onClose}>
+      <FontAwesomeIcon icon={faArrowLeft} /> Tiếp tục mua hàng
+    </button>
+  )
+
   return (
-    <dl className="order-summary">
-      <div><dt>Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
-      <div><dt>Shipping</dt><dd>{formatPrice(shippingFee)}</dd></div>
-      {discount > 0 && <div><dt>Discount</dt><dd>−{formatPrice(discount)}</dd></div>}
-      <div className="order-total"><dt>Total</dt><dd>{formatPrice(total)}</dd></div>
-    </dl>
+    <>
+      <h3>Giỏ hàng của bạn ({cart.totalQuantity} cuốn)</h3>
+      {error && <Notice tone="error">{error}</Notice>}
+      {!cart.items.length ? <Status state="empty" message="Giỏ hàng đang trống." /> : (
+        <>
+          <div className="cart-list" aria-busy={busy}>
+            <div className="cart-row cart-head">
+              <span>Thông tin sản phẩm</span>
+              <span>Đơn giá</span>
+              <span>Số lượng</span>
+              <span>Thành tiền</span>
+            </div>
+            {cart.items.map((item: CartItem): ReactNode => (
+              <CartLine key={item.bookId} item={item} busy={busy} onClose={onClose}
+                onChange={(quantity: number): void => { void changeItem(item.bookId, quantity) }}
+                onRemove={(): void => { void changeItem(item.bookId) }} />
+            ))}
+          </div>
+          <div className="cart-footer">
+            <textarea className="field-control" aria-label="Ghi chú cho đơn hàng"
+              placeholder="Ghi chú cho đơn hàng" rows={3} maxLength={500} value={note}
+              onChange={(event: ChangeEvent<HTMLTextAreaElement>): void => onNoteChange(event.target.value)} />
+            <div className="cart-totals">
+              <dl className="order-summary" aria-live="polite">
+                <div><dt>Tạm tính</dt><dd className="order-total">{formatPrice(cart.subtotal)}</dd></div>
+                <div><dt>Tiết kiệm</dt><dd className="order-total">{formatPrice(savings)}</dd></div>
+              </dl>
+              <Button disabled>Tiến hành thanh toán</Button>
+              <small>{cart.hasUnavailable ? 'Vui lòng xóa sách không khả dụng.' : 'Thanh toán chưa khả dụng.'}</small>
+            </div>
+          </div>
+        </>
+      )}
+      {continueShopping}
+    </>
   )
 }
