@@ -639,6 +639,10 @@
 
   .store-body { flex: 1; }
 
+  .literature-banner {
+    margin-inline: calc(-1 * var(--page-gutter));
+  }
+
   .book-banner {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -699,6 +703,16 @@
   .banner-controls button:hover { background: var(--color-mint); }
   .banner-controls .banner-dot { font-size: var(--space-2); color: var(--color-border); }
   .banner-controls .banner-dot[aria-pressed="true"] { color: var(--color-primary); }
+  .literature-banner {
+    display: block;
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--page-gutter);
+    background: var(--color-house) url("../assets/images/literature-banner.webp") center / cover;
+    color: var(--color-on-dark);
+    text-align: center;
+    font: 600 var(--text-hero) var(--font-serif);
+  }
+  .literature-banner:hover { color: var(--color-on-dark); }
   .book-shelf, .catalog { margin-top: var(--space-5); }
   .shelf-heading {
     display: flex;
