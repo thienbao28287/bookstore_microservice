@@ -1,4 +1,5 @@
 export const ENDPOINTS = {
+  PROFILE: '/api/v1/me',
   AUTH: {
     REGISTER: '/api/v1/auth/register',
     LOGIN: '/api/v1/auth/login',
@@ -14,6 +15,8 @@ export const ENDPOINTS = {
     COLLECTION_BOOKS: (id: number): string => `/api/v1/collections/${id}/books`,
   },
   SHOPPING: {
+    PREVIEW: '/api/v1/orders/preview',
+    ORDERS: '/api/v1/orders',
     CART: '/api/v1/cart',
     ITEMS: '/api/v1/cart/items',
     FAVORITES: '/api/v1/favorites',
