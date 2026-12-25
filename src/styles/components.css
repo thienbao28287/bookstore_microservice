@@ -639,6 +639,57 @@
 
   .store-body { flex: 1; }
 
+  .book-grid .card { min-width: 0; padding: var(--field-padding) var(--space-3) var(--space-3); }
+  .book-grid .book-card { gap: var(--space-2); }
+  .book-grid .cover-link { padding: 0; background: var(--color-surface); }
+  .book-grid .cover-link > * { width: 100%; }
+  .book-grid .book-cover { aspect-ratio: 1; }
+  .book-grid .book-title { color: var(--color-text); font-weight: 600; font-size: var(--text-body); line-height: 1.35; }
+  .book-grid .book-card-info { gap: var(--space-1); align-content: stretch; }
+  .book-grid .book-price { margin-top: auto; }
+  .book-grid .book-price strong { font-size: 1.125rem; }
+
+  .book-grid .card:has(:focus-visible) {
+    box-shadow: var(--shadow-floating);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .book-grid .card:hover {
+      box-shadow: var(--shadow-floating);
+    }
+
+    .book-grid .card:hover .book-title {
+      color: var(--color-primary);
+    }
+
+    .book-grid .cover-link {
+      overflow: hidden;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .book-grid .card {
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .book-grid .card:hover {
+      transform: translateY(calc(-1 * var(--space-1)));
+    }
+
+    .book-grid .cover-link > * {
+      transition: transform var(--transition-base);
+    }
+
+    .book-grid .card:hover .cover-link > * {
+      transform: scale(1.05);
+    }
+  }
+
+    .store-layout .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--field-padding); }
+    .store-layout .book-grid .card { padding: var(--space-2); }
+    .book-grid .book-price { gap: var(--space-1); }
+    .book-grid .book-price strong { font-size: var(--text-body); }
+    .book-grid .book-price del { font-size: 0.75rem; }
   .auth-layout {
     min-height: 100dvh;
   }
