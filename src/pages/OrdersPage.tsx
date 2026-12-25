@@ -11,7 +11,7 @@ export function OrdersPage({ id }: { id?: string }): ReactNode {
           id ? <><Link to={ROUTES.ORDERS}>Đơn hàng của tôi</Link> / Chi tiết đơn hàng</> : 'Đơn hàng của tôi'
         }
       </nav>
-      {id ? <OrderDetails id={id} /> : <OrderHistory />}
+      {id ? <OrderDetails key={id} id={id} /> : <OrderHistory />}
     </main>
   )
 }

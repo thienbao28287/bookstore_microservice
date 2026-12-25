@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Status } from '../../../components/ui/Feedback'
+import { Notice, Status } from '../../../components/ui/Feedback'
 import { Select } from '../../../components/ui/Fields'
 import { Pagination } from '../../../components/ui/Pagination'
 import { Badge, Card } from '../../../components/ui/Surfaces'
@@ -12,6 +12,7 @@ import { BookCover } from '../../books/components/BookCard'
 import type { OrderItem } from '../../checkout/services/checkoutService'
 import { getOrder, getOrders } from '../services/orderService'
 import type { OrderDetail, OrderSummary } from '../services/orderService'
+import { CancelOrder } from './CancelOrder'
 
 const labels: Record<string, string> = {
   PENDING: 'Chờ xác nhận',
@@ -111,12 +112,14 @@ export function OrderHistory(): ReactNode {
 }
 
 export function OrderDetails({ id }: { id: string }): ReactNode {
+  const [updated, setUpdated] = useState<OrderDetail | null>(null)
+  const [feedback, setFeedback] = useState('')
   const orderId = Number(id)
   const valid = /^\d+$/.test(id) && Number.isSafeInteger(orderId) && orderId > 0
   const load = useCallback((signal: AbortSignal): Promise<OrderDetail | null> =>
     valid ? getOrder(orderId, signal) : Promise.resolve(null), [orderId, valid])
   const result = useRequest(load)
-  const order = result.data
+  const order = updated ?? result.data
   const [params] = useSearchParams()
   return (
     <>
@@ -129,6 +132,7 @@ export function OrderDetails({ id }: { id: string }): ReactNode {
         <Status state="error" message="Không thể tải chi tiết đơn hàng." onRetry={result.retry} />
       )}
       {valid && !result.error && !order && <Status state="loading" message="Đang tải chi tiết đơn hàng…" />}
+      {feedback && <Notice tone={order?.status === 'CANCELLED' ? 'success' : 'warning'}>{feedback}</Notice>}
       {order && (
         <Card>
           <OrderHeader order={order} />
@@ -155,6 +159,12 @@ export function OrderDetails({ id }: { id: string }): ReactNode {
               <div className="order-total"><dt>Tổng cộng</dt><dd>{formatPrice(order.total)}</dd></div>
             </dl>
           </div>
+          {order.cancellable && (
+            <CancelOrder order={order} onUpdate={(next: OrderDetail, message: string): void => {
+              setUpdated(next)
+              setFeedback(message)
+            }} />
+          )}
         </Card>
       )}
     </>

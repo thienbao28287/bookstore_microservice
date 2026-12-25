@@ -18,6 +18,7 @@ export const ENDPOINTS = {
     PREVIEW: '/api/v1/orders/preview',
     ORDERS: '/api/v1/orders',
     ORDER: (id: number): string => `/api/v1/orders/${id}`,
+    CANCEL_ORDER: (id: number): string => `/api/v1/orders/${id}/cancel`,
     CART: '/api/v1/cart',
     ITEMS: '/api/v1/cart/items',
     FAVORITES: '/api/v1/favorites',

@@ -1526,6 +1526,30 @@
   .order-details .order-summary > div { gap: var(--space-2); }
   .order-details dd { flex-shrink: 0; }
 
+  .orders > .notice { margin-bottom: var(--space-3); }
+  .cancel-order { display: flex; justify-content: flex-end; padding-block: var(--space-2); }
+  .cancel-order > .btn, .cancel-form .btn { min-height: var(--touch-target); }
+  .cancel-order > .btn { color: var(--color-error); border-color: var(--color-error); }
+  .cancel-order > .btn:hover { background: var(--color-invalid-surface); }
+  body:has(.cancel-form) { overflow: hidden; }
+  .cancel-order .ui-dialog h2 { color: var(--color-primary); font-weight: var(--font-weight-semibold); }
+  .cancel-order .ui-dialog header .btn { border: 0; }
+  .cancel-form { display: grid; gap: var(--space-3); }
+  .cancel-form textarea { resize: vertical; }
+  .cancel-form small { display: block; text-align: right; color: var(--color-text-muted); }
+  .cancel-form .btn { flex: 1; }
+  .cancel-form .btn[type="submit"]:enabled {
+    background: var(--color-error);
+    border-color: var(--color-error);
+  }
+
+  .cancel-form .btn[type="submit"]:enabled:hover { box-shadow: var(--shadow-card); }
+
+  @media (max-width: 479px) {
+    .cancel-form .actions { gap: var(--space-2); }
+    .cancel-form .btn { padding-inline: var(--space-1); font-size: var(--text-small); }
+  }
+
   @media (max-width: 767px) {
     .orders .shelf-heading h1 { font-size: var(--text-heading); }
     .orders .card { padding: var(--space-3); }
