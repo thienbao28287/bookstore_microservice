@@ -9,7 +9,8 @@ import { ROUTES } from '../../../constants/routes'
 import { useRequest } from '../../../hooks/useRequest'
 import { formatPrice } from '../../../utils/formatPrice'
 import { BookCover } from '../../books/components/BookCard'
-import { getOrders } from '../services/orderService'
+import type { OrderItem } from '../../checkout/services/checkoutService'
+import { getOrder, getOrders } from '../services/orderService'
 import type { OrderDetail, OrderSummary } from '../services/orderService'
 
 const labels: Record<string, string> = {
@@ -104,6 +105,57 @@ export function OrderHistory(): ReactNode {
           </div>
           <Pagination page={page} pageCount={data.totalPages} onChange={changePage} />
         </>
+      )}
+    </>
+  )
+}
+
+export function OrderDetails({ id }: { id: string }): ReactNode {
+  const orderId = Number(id)
+  const valid = /^\d+$/.test(id) && Number.isSafeInteger(orderId) && orderId > 0
+  const load = useCallback((signal: AbortSignal): Promise<OrderDetail | null> =>
+    valid ? getOrder(orderId, signal) : Promise.resolve(null), [orderId, valid])
+  const result = useRequest(load)
+  const order = result.data
+  const [params] = useSearchParams()
+  return (
+    <>
+      <div className="shelf-heading">
+        <h1>Chi tiết đơn hàng</h1>
+        <Link to={{ pathname: ROUTES.ORDERS, search: params.toString() }}>Quay lại danh sách</Link>
+      </div>
+      {(!valid || result.missing) && <Status state="empty" message="Không tìm thấy đơn hàng." />}
+      {valid && result.error && !result.missing && (
+        <Status state="error" message="Không thể tải chi tiết đơn hàng." onRetry={result.retry} />
+      )}
+      {valid && !result.error && !order && <Status state="loading" message="Đang tải chi tiết đơn hàng…" />}
+      {order && (
+        <Card>
+          <OrderHeader order={order} />
+          {order.items.map((item: OrderItem): ReactNode => (
+            <div className="order-row" key={item.bookId}>
+              <BookCover book={item} />
+              <div><strong>{item.title}</strong><p>{item.quantity} cuốn</p></div>
+              <strong className="order-total">{formatPrice(item.lineTotal)}</strong>
+            </div>
+          ))}
+          <div className="order-details">
+            <section>
+              <h2>Thông tin nhận hàng</h2>
+              <p>{order.recipientName} · {order.recipientPhone}</p>
+              <p>{order.shippingAddress}</p>
+              {order.note && <p>Ghi chú {order.note}</p>}
+              {order.cancelReason && <p>Lý do hủy {order.cancelReason}</p>}
+              <p>{order.paymentMethod === 'COD' ? 'Thanh toán khi nhận hàng (COD)' : order.paymentMethod}</p>
+            </section>
+            <dl className="order-summary">
+              <div><dt>Tạm tính</dt><dd>{formatPrice(order.subtotal)}</dd></div>
+              <div><dt>Giảm giá {order.promotionCode}</dt><dd>{formatPrice(order.discount)}</dd></div>
+              <div><dt>Phí vận chuyển</dt><dd>{formatPrice(order.shippingFee)}</dd></div>
+              <div className="order-total"><dt>Tổng cộng</dt><dd>{formatPrice(order.total)}</dd></div>
+            </dl>
+          </div>
+        </Card>
       )}
     </>
   )
