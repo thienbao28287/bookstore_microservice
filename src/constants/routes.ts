@@ -1,6 +1,9 @@
 export const ROUTES = {
   HOME: '/',
   CHECKOUT: '/checkout',
+  ORDERS: '/orders',
+  ORDER: '/orders/:id',
+  order: (id: number): string => `/orders/${id}`,
   BOOK: '/books/:id',
   book: (id: number): string => `/books/${id}`,
   LOGIN: '/login',
