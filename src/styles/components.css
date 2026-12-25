@@ -777,11 +777,116 @@
     }
   }
 
+  .catalog {
+    display: grid;
+    grid-template-columns: clamp(15rem, 20vw, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .catalog-sidebar {
+    position: sticky;
+    top: var(--space-3);
+    max-height: calc(100dvh - 2 * var(--space-3));
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .filter-toggle { display: none; }
+  .filter-panel h2 {
+    padding: var(--space-3);
+    background: var(--color-house);
+    color: var(--color-on-dark);
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-semibold);
+  }
+  .filter-panel nav {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--field-padding);
+  }
+  .filter-panel nav button {
+    text-align: left;
+    padding: var(--space-2) var(--field-padding);
+    border-radius: var(--space-2);
+    font-size: var(--text-small);
+    font-weight: var(--font-weight-regular);
+  }
+  .filter-panel nav button:hover,
+  .filter-panel nav button[aria-pressed="true"] {
+    color: var(--color-primary);
+    background: var(--color-mint);
+  }
+  .filter-panel nav button[aria-pressed="true"] { font-weight: var(--font-weight-semibold); }
+  .catalog .book-filters {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0;
+    padding: var(--space-3);
+    gap: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+  .book-filters h2 { margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) 0; padding: 0; }
+  .price-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: var(--space-3);
+    border-radius: 0;
+    text-transform: uppercase;
+    text-align: left;
+  }
+  .price-toggle[aria-expanded="false"] svg { transform: rotate(-90deg); }
+  .price-toggle:focus-visible { outline-offset: -4px; outline-color: var(--color-on-dark); }
+  .price-range { display: grid; gap: var(--space-1); }
+  .price-range [data-slot="radio-group-item"] {
+    min-height: var(--space-5);
+    font-size: var(--text-small);
+    text-align: left;
+  }
+  .price-range .radio-icon { flex-shrink: 0; }
+  .price-range [data-slot="radio-group-item"]:hover,
+  .price-range [aria-checked="true"] { color: var(--color-primary); }
+  .price-range [aria-checked="true"] { font-weight: var(--font-weight-semibold); }
+  .price-range [aria-checked="true"] .radio-icon { border-color: var(--color-accent); }
+  .catalog-results .shelf-heading { flex-wrap: wrap; }
+  .catalog-results .shelf-heading .option-row { min-width: 12rem; border-radius: var(--radius-card); }
+  #catalog-sort .select-label { display: none; }
+  .store-layout .catalog-results .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  @media (max-width: 1199px) {
+    .store-layout .catalog-results .book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+    .catalog { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+    .catalog-sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      background: transparent;
+      box-shadow: none;
+    }
+    .filter-toggle { display: block; }
+    .filter-panel { display: none; }
+    .filter-panel.filter-open {
+      display: block;
+      margin-top: var(--space-3);
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .filter-panel nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .store-layout .catalog-results .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .store-layout .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--field-padding); }
     .store-layout .book-grid .card { padding: var(--space-2); }
     .book-grid .book-price { gap: var(--space-1); }
     .book-grid .book-price strong { font-size: var(--text-body); }
     .book-grid .book-price del { font-size: 0.75rem; }
+    .catalog-results .shelf-heading .option-row { min-width: 9rem; }
+    .catalog-results .shelf-heading h1 { font-size: var(--text-body-large); }
   .auth-layout {
     min-height: 100dvh;
   }
