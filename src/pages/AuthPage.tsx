@@ -14,7 +14,7 @@ export function AuthPage(): ReactNode {
     <main className="hero-layout auth-layout">
       <div className="store-body book-options">
         <Link className="store-brand" to={ROUTES.HOME}>
-          <img src={logo} alt="BaDun" width={80} height={80} />
+          <img src={logo} alt="BaDun" width={112} height={112} />
         </Link>
         {registering ? <RegisterForm /> : <LoginForm />}
       </div>
