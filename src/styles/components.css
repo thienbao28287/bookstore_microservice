@@ -687,24 +687,52 @@
   }
   .search-submit:hover { color: var(--color-accent); }
   .store-actions { grid-column: 3; grid-row: 1; justify-content: flex-end; font-size: var(--text-small); font-weight: 600; }
-  .store-actions .btn:first-child { font-size: var(--text-body-large); border: none; padding: var(--space-1); }
-  .store-actions .btn:has(.favorite-fill, .cart-count):hover {
+  .store-layout .store-actions .btn, .account-trigger {
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border: none;
+    font-size: var(--text-body-large);
+  }
+  .store-actions .btn { padding: var(--space-1); }
+  .store-actions .btn:has(.icon-fill, .cart-count):hover,
+  .account-trigger:hover {
     background: transparent;
     color: var(--color-primary);
   }
 
-  .store-actions .btn:not(:hover) .favorite-fill,
-  .store-actions .btn:hover .favorite-outline { display: none; }
-  .store-actions a { display: flex; align-items: center; gap: var(--space-2); }
-  .store-actions > a span { max-width: 10rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  .store-layout .store-actions .btn:has(.cart-count) {
-    position: relative;
-    width: var(--touch-target);
-    height: var(--touch-target);
-    padding: var(--space-1);
-    border: none;
-    font-size: var(--text-body-large);
+  .store-actions :not(:hover) > .icon-fill,
+  .store-actions :hover > .icon-outline { display: none; }
+  .account-trigger {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--color-accent);
   }
+  .account-positioner { z-index: 50; }
+  .account-menu {
+    display: grid;
+    padding: var(--space-2);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+    font-size: var(--text-small);
+  }
+  .account-menu [role="menuitem"] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--touch-target);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .account-menu [data-highlighted] {
+    color: var(--color-primary);
+    background: var(--color-mint);
+  }
+  .store-actions .btn:has(.cart-count) { position: relative; }
 
   .store-actions .btn:has(.cart-count):not(:hover) path {
     fill: transparent;
@@ -1115,16 +1143,12 @@
     .store-layout .store-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 var(--space-1); }
     .store-layout .store-brand { width: 3.75rem; }
     .store-layout .store-brand img { width: 5rem; }
-    .store-layout .store-actions { justify-content: space-evenly; gap: var(--space-1); font-size: var(--text-micro); }
-    .store-layout .store-actions .btn, .store-layout .menu-toggle .btn {
+    .store-layout .store-actions { gap: var(--space-1); flex-wrap: nowrap; }
+    .store-layout .menu-toggle .btn {
       width: auto;
       padding-inline: var(--space-2);
       font-size: var(--text-micro);
     }
-    .store-layout .store-actions .btn:first-child { padding: var(--space-1); }
-    .store-layout .store-actions > a span { display: none; }
-    .store-layout .store-actions { flex-wrap: nowrap; }
-    .store-layout .store-actions a { white-space: nowrap; gap: var(--space-1); }
     .store-layout .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--field-padding); }
     .store-layout .book-grid .card { padding: var(--space-2); }
     .book-grid .book-price { gap: var(--space-1); }
@@ -1146,7 +1170,7 @@
 
   @media (max-width: 479px) {
     .store-layout .menu-toggle .btn span { display: none; }
-    .store-layout .store-actions .btn, .store-layout .menu-toggle .btn { min-width: var(--touch-target); }
+    .store-layout .menu-toggle .btn { min-width: var(--touch-target); }
   }
 
   @media (max-width: 375px) {
