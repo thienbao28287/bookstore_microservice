@@ -9,6 +9,12 @@ export const apiClient = axios.create({
   },
 })
 
+export async function getData<T>(path: string, signal: AbortSignal): Promise<T> {
+  const { data } = await apiClient.get<{ success: boolean; data: T }>(path, { signal })
+  if (!data.success || data.data == null) throw new Error('Không thể tải dữ liệu')
+  return data.data
+}
+
 interface SessionRequest extends InternalAxiosRequestConfig {
   retried?: boolean
   sessionId?: number
