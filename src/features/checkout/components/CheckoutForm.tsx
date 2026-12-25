@@ -15,7 +15,8 @@ import { logout } from '../../auth/services/authService'
 import { checkoutSchema } from '../schemas/checkoutSchema'
 import type { CheckoutValues } from '../schemas/checkoutSchema'
 import { orderError, placeOrder, previewOrder } from '../services/checkoutService'
-import type { OrderPreview, OrderReceipt, Profile } from '../services/checkoutService'
+import type { OrderPreview, OrderReceipt } from '../services/checkoutService'
+import type { Profile } from '../../profile/services/profileService'
 import { OrderReview } from './OrderReview'
 
 interface CheckoutFormProps {

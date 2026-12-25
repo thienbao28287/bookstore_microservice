@@ -1,14 +1,7 @@
 import axios from 'axios'
-import { apiClient, getData } from '../../../services/apiClient'
+import { apiClient } from '../../../services/apiClient'
 import { ENDPOINTS } from '../../../services/endpoints'
 import type { CheckoutValues } from '../schemas/checkoutSchema'
-
-export interface Profile {
-  email: string
-  fullName: string
-  phone: string | null
-  address: string | null
-}
 
 export interface OrderItem {
   bookId: number
@@ -37,10 +30,6 @@ export interface OrderReceipt {
 interface Response<T> {
   success: boolean
   data: T
-}
-
-export function getProfile(signal: AbortSignal): Promise<Profile> {
-  return getData<Profile>(ENDPOINTS.PROFILE, signal)
 }
 
 export async function previewOrder(code: string, signal: AbortSignal): Promise<OrderPreview> {

@@ -4,7 +4,7 @@ import logo from '../assets/images/badun-logo.webp'
 import { Status } from '../components/ui/Feedback'
 import { ROUTES } from '../constants/routes'
 import { CheckoutForm } from '../features/checkout/components/CheckoutForm'
-import { getProfile } from '../features/checkout/services/checkoutService'
+import { getProfile } from '../features/profile/services/profileService'
 import { useRequest } from '../hooks/useRequest'
 
 export function CheckoutPage(): ReactNode {
