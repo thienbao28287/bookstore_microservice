@@ -29,6 +29,7 @@ export interface OrderPreview {
 }
 
 export interface OrderReceipt {
+  id: number
   code: string
   total: number
 }

@@ -91,7 +91,8 @@ export function CheckoutForm({ profile, note, onBack }: CheckoutFormProps): Reac
         <h1>Đặt hàng thành công</h1>
         <p>Mã đơn hàng <strong>{receipt.code}</strong></p>
         <p>Thanh toán khi nhận hàng <strong>{formatPrice(receipt.total)}</strong></p>
-        <Link className="btn" to={ROUTES.HOME} replace>Về trang chủ</Link>
+        <Link className="btn" to={ROUTES.order(receipt.id)} replace>Xem đơn hàng</Link>
+        <Link className="btn btn-outline" to={ROUTES.HOME} replace>Về trang chủ</Link>
       </section>
     )
   }
