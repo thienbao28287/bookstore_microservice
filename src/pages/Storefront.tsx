@@ -28,6 +28,7 @@ import { useRequest } from "../hooks/useRequest";
 import { HomePage } from "./HomePage";
 import { BookDetailPage } from "./BookDetailPage";
 import { OrdersPage } from "./OrdersPage";
+import { ProfilePage } from "./ProfilePage";
 import { logout } from "../features/auth/services/authService";
 import { ShoppingPanel } from "../features/cart/components/ShoppingPanel";
 import { getCart } from "../features/cart/services/shoppingService";
@@ -226,7 +227,9 @@ export function Storefront(): ReactNode {
           onRetry={collections.retry}
         />
       )}
-      {location.pathname === ROUTES.ORDERS || location.pathname.startsWith(ROUTES.ORDERS + "/") ? (
+      {location.pathname === ROUTES.PROFILE ? (
+        <ProfilePage />
+      ) : location.pathname === ROUTES.ORDERS || location.pathname.startsWith(ROUTES.ORDERS + "/") ? (
         <OrdersPage id={id} />
       ) : id === undefined ? (
         <HomePage
