@@ -1,8 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit'
+import { authReducer } from '../features/auth/slices/authSlice'
 
-// Return the initial state until a feature registers its own reducer.
 export const store = configureStore({
-  reducer: (state: Record<string, never> = {}) => state,
+  reducer: { auth: authReducer },
 })
 
 export type RootState = ReturnType<typeof store.getState>
