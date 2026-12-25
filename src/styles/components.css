@@ -1205,6 +1205,16 @@
     text-align: right;
   }
 
+  .auth-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+
+  .auth-layout .notice { overflow-wrap: anywhere; }
+
   .auth-layout .hero-image {
     height: 100dvh;
   }

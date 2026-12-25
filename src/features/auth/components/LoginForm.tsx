@@ -40,6 +40,9 @@ export function LoginForm(): ReactNode {
       {location.state === 'registered' && !errors.root && (
         <Notice tone="success">Đăng ký thành công. Vui lòng đăng nhập.</Notice>
       )}
+      {location.state?.passwordReset && !errors.root && (
+        <Notice tone="success">Đã đặt lại mật khẩu. Vui lòng đăng nhập bằng mật khẩu mới.</Notice>
+      )}
       <Controller name="identifier" control={control}
         render={({ field, fieldState }: FieldProps): ReactElement => (
           <Input id="identifier" label="Email hoặc số điện thoại" required
@@ -54,7 +57,10 @@ export function LoginForm(): ReactNode {
             disabled={isSubmitting} />
         )}
       />
-      <p className="auth-login-link">Chưa có tài khoản? <Link to={ROUTES.REGISTER}>Đăng ký</Link></p>
+      <div className="auth-links">
+        <Link to={ROUTES.FORGOT_PASSWORD} state={{ from: location.state?.from }}>Quên mật khẩu?</Link>
+        <p>Chưa có tài khoản? <Link to={ROUTES.REGISTER}>Đăng ký</Link></p>
+      </div>
       {errors.root && <Notice tone="error">{errors.root.message}</Notice>}
       <div className="actions">
         <Button type="submit" loading={isSubmitting}>Đăng nhập</Button>

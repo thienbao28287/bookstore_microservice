@@ -50,6 +50,40 @@ export async function login(values: LoginValues): Promise<void> {
   store.dispatch(setUser(user))
 }
 
+export async function requestPasswordReset(email: string): Promise<void> {
+  const { data } = await apiClient.post<ApiResponse<void>>(ENDPOINTS.AUTH.FORGOT_PASSWORD, { email })
+  if (!data.success) throw new Error('Không thể yêu cầu mã OTP')
+}
+
+export async function resetPassword(email: string, otp: string, newPassword: string): Promise<void> {
+  const { data } = await apiClient.post<ApiResponse<void>>(ENDPOINTS.AUTH.RESET_PASSWORD, {
+    email, otp, newPassword,
+  })
+  if (!data.success) throw new Error('Không thể đặt lại mật khẩu')
+}
+
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  const { data } = await apiClient.put<ApiResponse<void>>(ENDPOINTS.CHANGE_PASSWORD, {
+    currentPassword, newPassword,
+  })
+  if (!data.success) throw new Error('Không thể đổi mật khẩu')
+}
+
+export function passwordError(error: unknown, action: 'request' | 'reset' | 'change'): string {
+  if (axios.isAxiosError(error)) {
+    const status = error.response?.status
+    if (status === 429) return 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.'
+    if (status === 503 && action === 'request') {
+      return 'Dịch vụ gửi mã OTP hiện chưa sẵn sàng. Vui lòng thử lại sau.'
+    }
+    if (status === 400 || status === 422) {
+      if (action === 'reset') return 'Vui lòng kiểm tra mã OTP và mật khẩu mới. Nếu mã đã hết hạn, hãy yêu cầu mã mới.'
+      if (action === 'change') return 'Vui lòng kiểm tra mật khẩu hiện tại và mật khẩu mới.'
+    }
+  }
+  return authError(error)
+}
+
 async function refreshSession(current: Session): Promise<void> {
   try {
     const response = await apiClient.post<ApiResponse<AuthResponse>>(ENDPOINTS.AUTH.REFRESH, {

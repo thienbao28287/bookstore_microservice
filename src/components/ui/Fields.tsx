@@ -19,11 +19,13 @@ interface FieldProps {
 interface InputProps extends FieldProps {
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'number'
   placeholder?: string
+  autoComplete?: string
+  inputMode?: 'numeric'
 }
 
 // Adapted from https://ui.shadcn.com/docs/components/base/input
 export function Input({
-  id, label, value, onChange, type = 'text', error, disabled, required, placeholder,
+  id, label, value, onChange, type = 'text', error, disabled, required, placeholder, autoComplete, inputMode,
 }: InputProps): ReactNode {
   const [visible, setVisible] = useState(false)
   const isPassword = type === 'password'
@@ -35,6 +37,8 @@ export function Input({
         id={id}
         className="field-control"
         type={isPassword && visible ? 'text' : type}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
         placeholder={placeholder ?? ' '}
         value={value}
         onValueChange={onChange}

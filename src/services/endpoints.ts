@@ -1,10 +1,13 @@
 export const ENDPOINTS = {
   PROFILE: '/api/v1/me',
+  CHANGE_PASSWORD: '/api/v1/me/password',
   AUTH: {
     REGISTER: '/api/v1/auth/register',
     LOGIN: '/api/v1/auth/login',
     REFRESH: '/api/v1/auth/refresh',
     LOGOUT: '/api/v1/auth/logout',
+    FORGOT_PASSWORD: '/api/v1/auth/forgot-password',
+    RESET_PASSWORD: '/api/v1/auth/reset-password',
   },
   PRODUCTS: {
     LIST: '/api/v1/books',
