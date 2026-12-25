@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import type { ReactNode } from 'react'
 import { Button } from './Button'
 
@@ -25,9 +27,9 @@ export function Status({ state, message, onRetry }: StatusProps): ReactNode {
 
   return (
     <div className="ui-status" role={state === 'error' ? 'alert' : 'status'}>
-      {state === 'loading' && <span className="ui-spinner" aria-hidden="true" />}
+      {state === 'loading' && <FontAwesomeIcon className="ui-spinner" icon={faSpinner} />}
       <p>{message}</p>
-      {state === 'error' && onRetry && <Button variant="outline" onClick={onRetry}>Try again</Button>}
+      {state === 'error' && onRetry && <Button variant="outline" onClick={onRetry}>Thử lại</Button>}
     </div>
   )
 }

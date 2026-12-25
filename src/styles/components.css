@@ -48,16 +48,6 @@
     opacity: 0.65;
   }
 
-  .pagination-arrow {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-top: 1.5px solid currentColor;
-    border-right: 1.5px solid currentColor;
-  }
-
-  .pagination-arrow.previous { transform: rotate(-135deg); }
-  .pagination-arrow.next { transform: rotate(45deg); }
-
   @media (max-width: 639px) {
     .pagination .pagination-text, .pagination .pagination-extra { display: none; }
     .pagination [data-slot="pagination-link"] { min-width: var(--touch-target); }
@@ -108,12 +98,6 @@
   }
 
   .ui-spinner {
-    display: inline-block;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 2px solid currentColor;
-    border-right-color: transparent;
-    border-radius: var(--radius-circle);
     animation: ui-spin 0.8s linear infinite;
   }
 
@@ -195,33 +179,6 @@
   .password-toggle:hover,
   .password-toggle:focus-visible {
     color: var(--color-primary);
-  }
-
-  .password-toggle span {
-    display: grid;
-    place-items: center;
-    width: 1rem;
-    height: 1rem;
-    border: 1.5px solid currentColor;
-    border-radius: 75% 0;
-    transform: rotate(45deg);
-  }
-
-  .password-toggle span::before {
-    content: "";
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: var(--radius-circle);
-    background: currentColor;
-  }
-
-  .field-password input[type="text"] ~ .password-toggle::after {
-    content: "";
-    position: absolute;
-    width: 1.5rem;
-    height: 1.5px;
-    background: currentColor;
-    transform: rotate(45deg);
   }
 
   .description-band, .collection-band {
@@ -387,19 +344,14 @@
     border: 0;
   }
 
-  .edition-grid .radio-icon::before {
-    content: "";
-    width: 22px;
-    height: 32px;
-    background: var(--color-gold-light);
-    border-left: 4px solid var(--black-20);
-    border-radius: 2px 4px 4px 2px;
-    box-shadow: var(--shadow-card);
+  .edition-grid .radio-icon .edition-icon {
+    display: block;
+    font-size: var(--text-hero);
+    color: var(--color-gold-light);
   }
-
-  .edition-grid [data-slot="radio-group-item"]:nth-of-type(2) .radio-icon::before { background: var(--color-primary); }
-  .edition-grid [data-slot="radio-group-item"]:nth-of-type(3) .radio-icon::before { background: var(--color-uplift); }
-  .edition-grid [data-slot="radio-group-item"]:nth-of-type(4) .radio-icon::before { background: var(--color-gold); }
+  .edition-grid [data-slot="radio-group-item"]:nth-of-type(2) .edition-icon { color: var(--color-primary); }
+  .edition-grid [data-slot="radio-group-item"]:nth-of-type(3) .edition-icon { color: var(--color-uplift); }
+  .edition-grid [data-slot="radio-group-item"]:nth-of-type(4) .edition-icon { color: var(--color-gold); }
 
   .edition-grid [data-slot="radio-group-indicator"] {
     position: absolute;
@@ -489,7 +441,7 @@
   }
 
   .select-trigger[data-popup-open] .select-icon {
-    transform: translateY(2px) rotate(225deg);
+    transform: rotate(180deg);
   }
 
   .select-positioner {
@@ -533,13 +485,7 @@
     flex-shrink: 0;
   }
 
-  .combobox-trigger span, .select-icon {
-    width: 7px;
-    height: 7px;
-    border-inline-end: 1.5px solid;
-    border-bottom: 1.5px solid;
-    transform: translateY(-2px) rotate(45deg);
-  }
+  .combobox-trigger, .select-icon { font-size: var(--text-micro); }
 
   .combobox-positioner {
     z-index: 50;
@@ -838,10 +784,6 @@
     text-transform: none;
     letter-spacing: normal;
     font-weight: var(--font-weight-semibold);
-  }
-
-  .book-filters .form-option {
-    white-space: nowrap;
   }
 
   .catalog-grid {

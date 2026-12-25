@@ -341,11 +341,8 @@
   }
 
   [data-slot="checkbox-indicator"] {
-    width: 5px;
-    height: 10px;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: translateY(-1px) rotate(45deg);
+    display: grid;
+    font-size: var(--text-micro);
   }
 
   [data-slot="checkbox"][data-disabled], .form-option:has([data-disabled]) label {

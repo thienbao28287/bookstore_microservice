@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCheck, faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import type { ReactNode } from 'react'
 import type { SelectOption } from './Fields'
@@ -32,7 +34,7 @@ export function Combobox({
         <ComboboxPrimitive.InputGroup className="combobox-input-group">
           <ComboboxPrimitive.Input id={id} placeholder={placeholder} data-slot="combobox-input" />
           <ComboboxPrimitive.Trigger aria-label={'Toggle ' + label} className="combobox-trigger">
-            <span aria-hidden="true" />
+            <FontAwesomeIcon icon={faChevronDown} />
           </ComboboxPrimitive.Trigger>
         </ComboboxPrimitive.InputGroup>
       </div>
@@ -44,7 +46,7 @@ export function Combobox({
               {(option: SelectOption): ReactNode => (
                 <ComboboxPrimitive.Item key={option.value} value={option} data-slot="combobox-item" className="combobox-item">
                   {option.label}
-                  <ComboboxPrimitive.ItemIndicator aria-hidden="true">✓</ComboboxPrimitive.ItemIndicator>
+                  <ComboboxPrimitive.ItemIndicator aria-hidden="true"><FontAwesomeIcon icon={faCheck} /></ComboboxPrimitive.ItemIndicator>
                 </ComboboxPrimitive.Item>
               )}
             </ComboboxPrimitive.List>

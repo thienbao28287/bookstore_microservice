@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { useLayoutEffect, useRef } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { Button } from './Button'
@@ -61,7 +63,7 @@ export function Modal({ title, children, onClose }: ModalProps): ReactNode {
       <dialog open className="modal ui-dialog" ref={dialog} aria-label={title} aria-modal="true" onKeyDown={handleKey}>
         <header>
           <h2>{title}</h2>
-          <Button variant="dark-outline" label="Close dialog" onClick={onClose}>×</Button>
+          <Button variant="dark-outline" label="Đóng" onClick={onClose}><FontAwesomeIcon icon={faXmark} /></Button>
         </header>
         {children}
       </dialog>

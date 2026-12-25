@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 import type { ReactNode } from 'react'
 
 interface ButtonProps {
@@ -26,7 +28,7 @@ export function Button({
       aria-busy={loading}
       onClick={onClick}
     >
-      {loading && <span className="ui-spinner" aria-hidden="true" />}
+      {loading && <FontAwesomeIcon className="ui-spinner" icon={faSpinner} />}
       {children}
     </button>
   )

@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronLeft, faChevronRight, faEllipsis } from '@fortawesome/free-solid-svg-icons'
 import type { ReactNode } from 'react'
 
 // Adapted from https://ui.shadcn.com/docs/components/base/pagination
@@ -23,8 +25,8 @@ function PaginationItem({ children, compactHidden }: PaginationItemProps): React
 function PaginationEllipsis(): ReactNode {
   return (
     <PaginationItem compactHidden>
-      <span data-slot="pagination-ellipsis" aria-hidden="true">…</span>
-      <span className="sr-only">More pages</span>
+      <span data-slot="pagination-ellipsis" aria-hidden="true"><FontAwesomeIcon icon={faEllipsis} /></span>
+      <span className="sr-only">Các trang khác</span>
     </PaginationItem>
   )
 }
@@ -78,7 +80,7 @@ export function Pagination({ page, pageCount, onChange }: PaginationProps): Reac
     const extra = number < page - 1 || number > page + 1
     return (
       <PaginationItem key={number} compactHidden={extra}>
-        <PaginationLink label={'Page ' + number} active={active} onClick={(): void => {
+        <PaginationLink label={'Trang ' + number} active={active} onClick={(): void => {
           if (!active) onChange(number)
         }}>
           {number}
@@ -88,14 +90,14 @@ export function Pagination({ page, pageCount, onChange }: PaginationProps): Reac
   }
 
   return (
-    <nav className="pagination" aria-label="Pagination" data-slot="pagination">
-      <span className="sr-only" aria-live="polite">Page {page} of {pageCount}</span>
+    <nav className="pagination" aria-label="Phân trang" data-slot="pagination">
+      <span className="sr-only" aria-live="polite">Trang {page} / {pageCount}</span>
       <ul data-slot="pagination-content">
         <PaginationItem>
-          <PaginationLink label="Go to previous page" disabled={page <= 1}
+          <PaginationLink label="Trang trước" disabled={page <= 1}
             onClick={(): void => onChange(page - 1)}>
-            <span className="pagination-arrow previous" aria-hidden="true" />
-            <span className="pagination-text">Previous</span>
+            <FontAwesomeIcon icon={faChevronLeft} />
+            <span className="pagination-text">Trước</span>
           </PaginationLink>
         </PaginationItem>
         {start > 1 && renderPage(1)}
@@ -104,10 +106,10 @@ export function Pagination({ page, pageCount, onChange }: PaginationProps): Reac
         {end < pageCount && <PaginationEllipsis />}
         {end < pageCount && renderPage(pageCount)}
         <PaginationItem>
-          <PaginationLink label="Go to next page" disabled={page >= pageCount}
+          <PaginationLink label="Trang sau" disabled={page >= pageCount}
             onClick={(): void => onChange(page + 1)}>
-            <span className="pagination-text">Next</span>
-            <span className="pagination-arrow next" aria-hidden="true" />
+            <span className="pagination-text">Sau</span>
+            <FontAwesomeIcon icon={faChevronRight} />
           </PaginationLink>
         </PaginationItem>
       </ul>

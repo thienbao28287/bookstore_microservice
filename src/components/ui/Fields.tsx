@@ -1,3 +1,6 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faChevronDown, faCheck } from '@fortawesome/free-solid-svg-icons'
+import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Input as InputPrimitive } from '@base-ui/react/input'
@@ -50,7 +53,7 @@ export function Input({
           disabled={disabled}
           onClick={(): void => setVisible(!visible)}
         >
-          <span aria-hidden="true" />
+          <FontAwesomeIcon icon={visible ? faEyeSlash : faEye} />
         </button>
       )}
       {error && <p id={id + '-error'} className="field-error" role="alert">{error}</p>}
@@ -95,7 +98,7 @@ export function Select({
             <SelectPrimitive.Value id={id + '-value'} data-slot="select-value" />
           </span>
           <SelectPrimitive.Icon aria-hidden="true">
-            <span className="select-icon" />
+            <FontAwesomeIcon className="select-icon" icon={faChevronDown} />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
         <SelectPrimitive.Portal>
@@ -110,7 +113,7 @@ export function Select({
                 {options.map((option: SelectOption): ReactNode => (
                   <SelectPrimitive.Item key={option.value} value={option.value} className="select-item" data-slot="select-item">
                     <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
-                    <SelectPrimitive.ItemIndicator aria-hidden="true">✓</SelectPrimitive.ItemIndicator>
+                    <SelectPrimitive.ItemIndicator aria-hidden="true"><FontAwesomeIcon icon={faCheck} /></SelectPrimitive.ItemIndicator>
                   </SelectPrimitive.Item>
                 ))}
               </SelectPrimitive.List>

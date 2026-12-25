@@ -27,14 +27,16 @@ export function RadioGroup({ labelledBy, value, onChange, children, className }:
 
 interface RadioGroupItemProps {
   value: string
+  icon?: ReactNode
   children: ReactNode
   disabled?: boolean
 }
 
-export function RadioGroupItem({ value, children, disabled }: RadioGroupItemProps): ReactNode {
+export function RadioGroupItem({ value, children, disabled, icon }: RadioGroupItemProps): ReactNode {
   return (
     <RadioPrimitive.Root data-slot="radio-group-item" value={value} disabled={disabled}>
       <span className="radio-icon" aria-hidden="true">
+        {icon}
         <RadioPrimitive.Indicator data-slot="radio-group-indicator" />
       </span>
       {children}
