@@ -5,6 +5,11 @@ import type { Book, Page } from '../../books/services/bookService'
 export interface CartItem {
   bookId: number
   title: string
+  author: string
+  imageUrl?: string | null
+  price: number
+  listPrice?: number | null
+  stock: number
   quantity: number
   lineTotal: number
   available: boolean
@@ -13,8 +18,12 @@ export interface CartItem {
 
 export interface Cart {
   items: CartItem[]
+  totalQuantity: number
   subtotal: number
+  hasUnavailable: boolean
 }
+
+export const MAX_CART_QUANTITY = 99
 
 export type Favorite = Pick<Book, 'id' | 'title' | 'price' | 'imageUrl'>
 
@@ -39,10 +48,19 @@ export async function changeFavorite(id: number, favorite: boolean): Promise<boo
   return response.data.data.favorite
 }
 
-export async function addToCart(bookId: number, quantity: number): Promise<void> {
-  await apiClient.post(ENDPOINTS.SHOPPING.ITEMS, { bookId, quantity })
+function readCart(response: { data: { success: boolean; data: Cart } }): Cart {
+  if (!response.data.success || !response.data.data) throw new Error('Không thể cập nhật giỏ hàng')
+  return response.data.data
 }
 
-export async function removeFromCart(bookId: number): Promise<void> {
-  await apiClient.delete(ENDPOINTS.SHOPPING.ITEMS + '/' + bookId)
+export async function addToCart(bookId: number, quantity: number): Promise<Cart> {
+  return readCart(await apiClient.post(ENDPOINTS.SHOPPING.ITEMS, { bookId, quantity }))
+}
+
+export async function updateCartItem(bookId: number, quantity: number): Promise<Cart> {
+  return readCart(await apiClient.put(ENDPOINTS.SHOPPING.ITEMS + '/' + bookId, { quantity }))
+}
+
+export async function removeFromCart(bookId: number): Promise<Cart> {
+  return readCart(await apiClient.delete(ENDPOINTS.SHOPPING.ITEMS + '/' + bookId))
 }
