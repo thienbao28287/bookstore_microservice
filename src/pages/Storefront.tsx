@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faMagnifyingGlass,
   faCartShopping,
+  faHeart as faHeartSolid,
   faUser,
   faRightFromBracket,
 } from "@fortawesome/free-solid-svg-icons";
@@ -191,7 +192,8 @@ export function Storefront(): ReactNode {
             label="Sách yêu thích"
             onClick={(): void => openPanel("favorites")}
           >
-            <FontAwesomeIcon icon={faHeart} />
+            <span className="favorite-outline"><FontAwesomeIcon icon={faHeart} /></span>
+            <span className="favorite-fill"><FontAwesomeIcon icon={faHeartSolid} /></span>
           </Button>
           {account}
           <Button

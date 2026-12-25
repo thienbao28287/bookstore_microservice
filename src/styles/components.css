@@ -688,6 +688,13 @@
   .search-submit:hover { color: var(--color-accent); }
   .store-actions { grid-column: 3; grid-row: 1; justify-content: flex-end; font-size: var(--text-small); font-weight: 600; }
   .store-actions .btn:first-child { font-size: var(--text-body-large); border: none; padding: var(--space-1); }
+  .store-actions .btn:has(.favorite-fill, .cart-count):hover {
+    background: transparent;
+    color: var(--color-primary);
+  }
+
+  .store-actions .btn:not(:hover) .favorite-fill,
+  .store-actions .btn:hover .favorite-outline { display: none; }
   .store-actions a { display: flex; align-items: center; gap: var(--space-2); }
   .store-actions > a span { max-width: 10rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .store-layout .store-actions .btn:has(.cart-count) {
@@ -697,6 +704,13 @@
     padding: var(--space-1);
     border: none;
     font-size: var(--text-body-large);
+  }
+
+  .store-actions .btn:has(.cart-count):not(:hover) path {
+    fill: transparent;
+    stroke: currentColor;
+    stroke-width: 36;
+    stroke-linejoin: round;
   }
 
   .cart-count {
