@@ -693,6 +693,45 @@
 
   .store-body { flex: 1; }
 
+  .auth-layout {
+    min-height: 100dvh;
+  }
+
+  .auth-layout .store-body {
+    padding-block: var(--space-3);
+  }
+
+  .auth-layout .store-brand {
+    justify-self: center;
+  }
+
+  .auth-layout .actions {
+    justify-content: center;
+  }
+
+  @media (min-width: 1024px) {
+    .auth-layout .actions .btn {
+      min-width: 40%;
+      min-height: var(--space-7);
+    }
+  }
+
+  .auth-login-link {
+    text-align: right;
+  }
+
+  .auth-layout .hero-image {
+    height: 100dvh;
+  }
+
+  @media (max-width: 767px) {
+    .auth-layout .hero-image { display: none; }
+  }
+
+  @media (max-height: 600px) {
+    .auth-layout .book-options { gap: var(--space-2); }
+  }
+
   .store-footer, .admin-sidebar {
     background: var(--color-house);
     color: var(--color-on-dark);
