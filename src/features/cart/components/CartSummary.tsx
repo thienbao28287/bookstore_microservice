@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import axios from 'axios'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ChangeEvent, ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Button } from '../../../components/ui/Button'
 import { Quantity } from '../../../components/ui/Controls'
 import { Notice, Status } from '../../../components/ui/Feedback'
@@ -62,6 +62,8 @@ interface CartSummaryProps {
 }
 
 export function CartSummary({ initial, onCountChange, note, onNoteChange, onClose }: CartSummaryProps): ReactNode {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [cart, setCart] = useState(initial)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -134,8 +136,10 @@ export function CartSummary({ initial, onCountChange, note, onNoteChange, onClos
                 <div><dt>Tạm tính</dt><dd className="order-total">{formatPrice(cart.subtotal)}</dd></div>
                 <div><dt>Tiết kiệm</dt><dd className="order-total">{formatPrice(savings)}</dd></div>
               </dl>
-              <Button disabled>Tiến hành thanh toán</Button>
-              <small>{cart.hasUnavailable ? 'Vui lòng xóa sách không khả dụng.' : 'Thanh toán chưa khả dụng.'}</small>
+              <Button disabled={busy || cart.hasUnavailable} onClick={(): void => {
+                navigate(ROUTES.CHECKOUT, { state: { note, from: location.pathname + location.search } })
+              }}>Tiến hành thanh toán</Button>
+              {cart.hasUnavailable && <small>Vui lòng xóa sách không khả dụng.</small>}
             </div>
           </div>
         </>

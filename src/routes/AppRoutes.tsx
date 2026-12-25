@@ -6,6 +6,7 @@ import { setUser } from "../features/auth/slices/authSlice";
 import { ROUTES } from "../constants/routes";
 import { Storefront } from "../pages/Storefront";
 import { AuthPage } from "../pages/AuthPage";
+import { CheckoutPage } from "../pages/CheckoutPage";
 import type { ReactNode } from "react";
 
 export function AppRoutes(): ReactNode {
@@ -19,7 +20,7 @@ export function AppRoutes(): ReactNode {
   if (expired) return <Navigate to={ROUTES.LOGIN} state="expired" replace />;
   const from: unknown = location.state?.from;
   const destination =
-    typeof from === "string" && /^\/(?:books\/\d+|\?.*)$/.test(from)
+    typeof from === "string" && /^\/(?:books\/\d+|\?.*|checkout)$/.test(from)
       ? from
       : ROUTES.HOME;
   const storefront = <Storefront />;
@@ -27,6 +28,10 @@ export function AppRoutes(): ReactNode {
     <Routes>
       <Route path={ROUTES.HOME} element={storefront} />
       <Route path={ROUTES.BOOK} element={storefront} />
+      <Route
+        path={ROUTES.CHECKOUT}
+        element={user ? <CheckoutPage /> : <Navigate to={ROUTES.LOGIN} state={{ from: ROUTES.CHECKOUT }} replace />}
+      />
       <Route
         path={ROUTES.LOGIN}
         element={user ? <Navigate to={destination} replace /> : <AuthPage />}

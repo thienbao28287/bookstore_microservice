@@ -20,7 +20,7 @@ import type { RootState } from "../app/store";
 import logo from "../assets/images/badun-logo.webp";
 import { StoreLayout } from "../components/layout/StoreLayout";
 import { Button } from "../components/ui/Button";
-import { Notice, Status } from "../components/ui/Feedback";
+import { Notice, Status, Toast } from "../components/ui/Feedback";
 import { Input, Select } from "../components/ui/Fields";
 import { ROUTES } from "../constants/routes";
 import { useRequest } from "../hooks/useRequest";
@@ -72,7 +72,7 @@ export function Storefront(): ReactNode {
   const user = useSelector((state: RootState) => state.auth.user);
   const categories = useRequest(getCategories);
   const collections = useRequest(getCollections);
-  const [panel, setPanel] = useState<Panel | null>(null);
+  const [panel, setPanel] = useState<Panel | null>(location.state?.openCart ? "cart" : null);
   const [cartCount, setCartCount] = useState<number | null>(null);
   const [toast, setToast] = useState<{ id: number; feedback: CartFeedback } | null>(null);
   const userId = user?.id;
@@ -83,7 +83,7 @@ export function Storefront(): ReactNode {
   }, [userId]);
   const initialCount = useRequest(loadCartCount);
   const count = cartCount ?? initialCount.data ?? 0;
-  const [note, setNote] = useState("");
+  const [note, setNote] = useState(typeof location.state?.note === "string" ? location.state.note : "");
   const [logoutError, setLogoutError] = useState(false);
   const [favoritesVersion, setFavoritesVersion] = useState(0);
   const query = params.get("q") ?? "";
@@ -234,11 +234,10 @@ export function Storefront(): ReactNode {
         />
       )}
       {toast && (
-        <div key={toast.id} className="cart-toast" onAnimationEnd={(): void => setToast(null)}>
-          {"error" in toast.feedback
-            ? <Notice tone="error">{toast.feedback.error}</Notice>
-            : <Notice tone="success">{toast.feedback.message}</Notice>}
-        </div>
+        <Toast key={toast.id} tone={"error" in toast.feedback ? "error" : "success"}
+          onClose={(): void => setToast(null)}>
+          {"error" in toast.feedback ? toast.feedback.error : toast.feedback.message}
+        </Toast>
       )}
       {panel && user && (
         <ShoppingPanel
