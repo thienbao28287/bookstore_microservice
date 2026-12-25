@@ -1,7 +1,9 @@
-import { useCallback } from 'react'
+import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Status } from '../../../components/ui/Feedback'
+import { Select } from '../../../components/ui/Fields'
+import { Pagination } from '../../../components/ui/Pagination'
 import { Badge, Card } from '../../../components/ui/Surfaces'
 import { ROUTES } from '../../../constants/routes'
 import { useRequest } from '../../../hooks/useRequest'
@@ -37,22 +39,48 @@ function OrderHeader({ order }: { order: OrderSummary | OrderDetail }): ReactNod
 }
 
 export function OrderHistory(): ReactNode {
+  const [params, setParams] = useSearchParams()
+  const [seenStatuses, setSeenStatuses] = useState<string[]>([])
+  const status = params.get('status') ?? ''
+  const requestedPage = Number(params.get('page'))
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1
   const load = useCallback((signal: AbortSignal): ReturnType<typeof getOrders> =>
-    getOrders(1, '', signal), [])
+    getOrders(page, status, signal), [page, status])
   const result = useRequest(load)
   const data = result.data
+
+  const statuses = data?.content.map((order: OrderSummary): string => order.status) ?? []
+  const options = [...new Set([...seenStatuses, ...statuses, status])].filter(Boolean)
+
+  function changeFilter(value: string): void {
+    setSeenStatuses(options)
+    setParams(value ? { status: value } : {})
+  }
+
+  function changePage(next: number): void {
+    setSeenStatuses(options)
+    const query = new URLSearchParams(params)
+    query.set('page', String(next))
+    setParams(query)
+  }
 
   return (
     <>
       <div className="shelf-heading">
         <h1>Đơn hàng của tôi</h1>
+        <Select id="order-status" label="Trạng thái" value={status}
+          onChange={changeFilter}
+          options={[
+            { value: '', label: 'Tất cả trạng thái' },
+            ...options.map((value: string) => ({ value, label: statusLabel(value) })),
+          ]} />
       </div>
       {result.error && <Status state="error" message="Không thể tải đơn hàng." onRetry={result.retry} />}
       {!data && !result.error && <Status state="loading" message="Đang tải đơn hàng…" />}
       {data && (
         <>
           {!data.content.length && (
-            <Status state="empty" message={'Bạn chưa có đơn hàng nào.'} />
+            <Status state="empty" message={status ? 'Không có đơn hàng ở trạng thái này.' : 'Bạn chưa có đơn hàng nào.'} />
           )}
           <div className="order-list">
             {data.content.map((order: OrderSummary): ReactNode => (
@@ -66,7 +94,7 @@ export function OrderHistory(): ReactNode {
                   </div>
                   <div className="order-actions">
                     <strong className="order-total">{formatPrice(order.total)}</strong>
-                    <Link className="btn btn-outline" to={{ pathname: ROUTES.order(order.id) }}>
+                    <Link className="btn btn-outline" to={{ pathname: ROUTES.order(order.id), search: params.toString() }}>
                       Xem chi tiết
                     </Link>
                   </div>
@@ -74,6 +102,7 @@ export function OrderHistory(): ReactNode {
               </Card>
             ))}
           </div>
+          <Pagination page={page} pageCount={data.totalPages} onChange={changePage} />
         </>
       )}
     </>
