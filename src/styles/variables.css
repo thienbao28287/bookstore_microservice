@@ -1,0 +1,150 @@
+:root {
+  /* Nền và đường phân cách */
+  --color-background: #f2f0eb;
+  --color-surface: #ffffff;
+  --color-surface-cool: #f9f9f9;
+  --color-surface-muted: #edebe9;
+  --color-border: #d4d2ce;
+  --color-input-border: #d6dbde;
+  --color-gold-text: #79551c;
+
+  /* Chữ và màu thương hiệu */
+  --color-text: rgb(0 0 0 / 87%);
+  --color-text-muted: rgb(0 0 0 / 58%);
+  --color-ink: #000000;
+  --color-primary: #006241;
+  --color-accent: #00754a;
+  --color-house: #1e3932;
+  --color-uplift: #2b5148;
+  --color-slate-green: #33433d;
+  --color-mint: #d4e9e2;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgb(255 255 255 / 70%);
+  --color-gold: #cba258;
+  --color-gold-light: #dfc49d;
+  --color-gold-lightest: #faf6ee;
+
+  /* Lớp phủ trên nền sáng và tối */
+  --black-06: rgb(0 0 0 / 6%);
+  --black-10: rgb(0 0 0 / 10%);
+  --black-20: rgb(0 0 0 / 20%);
+  --black-30: rgb(0 0 0 / 30%);
+  --black-40: rgb(0 0 0 / 40%);
+  --black-50: rgb(0 0 0 / 50%);
+  --black-60: rgb(0 0 0 / 60%);
+  --black-70: rgb(0 0 0 / 70%);
+  --black-80: rgb(0 0 0 / 80%);
+  --black-90: rgb(0 0 0 / 90%);
+  --white-10: rgb(255 255 255 / 10%);
+  --white-20: rgb(255 255 255 / 20%);
+  --white-30: rgb(255 255 255 / 30%);
+  --white-40: rgb(255 255 255 / 40%);
+  --white-50: rgb(255 255 255 / 50%);
+  --white-60: rgb(255 255 255 / 60%);
+  --white-70: var(--color-on-dark-muted);
+  --white-80: rgb(255 255 255 / 80%);
+  --white-90: rgb(255 255 255 / 90%);
+
+  /* Trạng thái */
+  --color-error: #c82014;
+  --color-warning: #fbbc05;
+  --color-valid-surface: rgb(212 233 226 / 33%);
+  --color-invalid-surface: hsl(4 82% 43% / 5%);
+
+  /* Nhà sách */
+  --color-price: var(--color-primary);
+  --color-button: var(--color-accent);
+  --color-button-hover: var(--color-primary);
+  --color-footer: var(--color-house);
+  --color-in-stock: var(--color-mint);
+  --color-rating: var(--color-gold);
+
+  /* Typography. Quy đổi từ kích thước pixel trong DESIGN.md. */
+  --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-script: "Kalam", cursive;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --text-micro: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-body-large: 1.1875rem;
+  --text-heading: 1.5rem;
+  --text-hero: 1.75rem;
+  --text-jumbo: 2.25rem;
+  --text-display: 3.125rem;
+  --leading-tight: 1.2;
+  --leading-body: 1.5;
+  --leading-relaxed: 1.75;
+  --tracking-body: -0.01em;
+  --tracking-heading: -0.16px;
+
+  /* Khoảng cách và khung nội dung */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 2.5rem;
+  --space-7: 3rem;
+  --space-8: 3.5rem;
+  --space-9: 4rem;
+  --column-small: 343px;
+  --column-medium: 500px;
+  --column-large: 720px;
+  --column-xlarge: 1440px;
+  --page-gutter: var(--space-3);
+  --nav-height: 64px;
+  --book-columns: 1;
+  --touch-target: 44px;
+  --field-padding: 0.75rem;
+  --field-label-size: var(--text-body);
+  --field-label-small: var(--text-micro);
+  --modal-padding: var(--space-4);
+  --modal-top-padding: 5.5rem;
+  --subnav-height: 53px;
+  --internal-nav-height: 48px;
+
+  /* Bo góc, đổ bóng và tương tác */
+  --radius-card: 12px;
+  --radius-button: 50px;
+  --radius-circle: 50%;
+  --shadow-card: 0 0 0.5px rgb(0 0 0 / 14%), 0 1px 1px rgb(0 0 0 / 24%);
+  --shadow-nav: 0 1px 3px rgb(0 0 0 / 10%), 0 2px 2px rgb(0 0 0 / 6%),
+    0 0 2px rgb(0 0 0 / 7%);
+  --shadow-floating: 0 0 6px rgb(0 0 0 / 24%), 0 8px 12px rgb(0 0 0 / 14%);
+  --button-active-scale: 0.95;
+  --transition-base: 0.2s ease;
+  --image-fade: 0.3s ease-in;
+}
+
+@media (min-width: 480px) {
+  :root {
+    --nav-height: 72px;
+    --book-columns: 2;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--space-4);
+    --nav-height: 83px;
+    --book-columns: 3;
+    --field-label-size: var(--text-body-large);
+    --field-label-small: var(--text-small);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: var(--space-6);
+    --nav-height: 99px;
+    --book-columns: 4;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --book-columns: 5;
+  }
+}
