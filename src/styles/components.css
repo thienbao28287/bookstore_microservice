@@ -713,6 +713,35 @@
     transform: translate(25%, -25%);
   }
 
+  .cart-toast {
+    position: fixed;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 50;
+    width: min(var(--column-small), calc(100% - 2 * var(--space-3)));
+    pointer-events: none;
+    overflow-wrap: anywhere;
+    animation: cart-toast 3750ms ease-in-out both;
+  }
+
+  .cart-toast .notice {
+    background: var(--color-surface);
+    box-shadow: var(--shadow-floating);
+  }
+
+  @keyframes cart-toast {
+    0% { opacity: 0; transform: translateY(calc(-100% - var(--space-3))); }
+    10%, 90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart-toast { animation-name: cart-toast-fade; }
+    @keyframes cart-toast-fade {
+      0%, 90% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+  }
   .store-layout .store-links {
     grid-column: 1 / -1;
     justify-content: center;

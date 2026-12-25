@@ -12,10 +12,17 @@ import { Quantity } from '../../../components/ui/Controls'
 import { Notice, Status } from '../../../components/ui/Feedback'
 import { ROUTES } from '../../../constants/routes'
 import { useRequest } from '../../../hooks/useRequest'
-import { addToCart, changeFavorite, getFavorite } from '../../cart/services/shoppingService'
+import { addToCart, changeFavorite, getFavorite, MAX_CART_QUANTITY } from '../../cart/services/shoppingService'
 import type { BookDetail } from '../services/bookService'
 
-export function BookActions({ book }: { book: BookDetail }): ReactNode {
+export type CartFeedback = { message: string; totalQuantity: number } | { error: string }
+
+interface BookActionsProps {
+  book: BookDetail
+  onCart: (feedback: CartFeedback) => void
+}
+
+export function BookActions({ book, onCart }: BookActionsProps): ReactNode {
   const user = useSelector((state: RootState) => state.auth.user)
   const navigate = useNavigate()
   const [quantity, setQuantity] = useState(1)
@@ -27,7 +34,7 @@ export function BookActions({ book }: { book: BookDetail }): ReactNode {
     user ? getFavorite(book.id, signal) : Promise.resolve(false), [book.id, user])
   const favorite = useRequest(loadFavorite)
   const isFavorite = saved ?? favorite.data
-  const max = Math.min(book.stock, 99)
+  const max = Math.min(book.stock, MAX_CART_QUANTITY)
   const unavailable = book.status !== 'ACTIVE' || max < 1
 
   async function handleAction(action: 'cart' | 'favorite'): Promise<void> {
@@ -41,17 +48,22 @@ export function BookActions({ book }: { book: BookDetail }): ReactNode {
     setError('')
     try {
       if (action === 'cart') {
-        await addToCart(book.id, quantity)
-        setMessage('Đã thêm sách vào giỏ hàng.')
+        const cart = await addToCart(book.id, quantity)
+        onCart({ message: 'Đã thêm ' + book.title + ' vào giỏ hàng.', totalQuantity: cart.totalQuantity })
       } else {
         const updated = await changeFavorite(book.id, !isFavorite)
         setSaved(updated)
         setMessage(updated ? 'Đã thêm vào yêu thích.' : 'Đã bỏ khỏi yêu thích.')
       }
     } catch (cause: unknown) {
-      setError(axios.isAxiosError(cause) && cause.response?.status === 409
-        ? 'Số lượng vượt quá tồn kho. Vui lòng kiểm tra giỏ hàng.'
-        : 'Không thể thực hiện thao tác. Vui lòng thử lại.')
+      const status = axios.isAxiosError(cause) ? cause.response?.status : undefined
+      if (action === 'cart') {
+        onCart({ error: status === 400 || status === 409
+          ? 'Không thể thêm ' + book.title + '. Vui lòng kiểm tra số lượng trong giỏ và tồn kho.'
+          : 'Không thể thêm sách vào giỏ hàng. Vui lòng thử lại.' })
+      } else {
+        setError('Không thể thực hiện thao tác. Vui lòng thử lại.')
+      }
     } finally {
       setPending(null)
     }

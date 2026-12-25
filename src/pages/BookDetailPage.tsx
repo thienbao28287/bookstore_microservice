@@ -6,6 +6,7 @@ import { Status } from '../components/ui/Feedback'
 import { Badge, Card } from '../components/ui/Surfaces'
 import { ROUTES } from '../constants/routes'
 import { BookActions } from '../features/books/components/BookActions'
+import type { CartFeedback } from '../features/books/components/BookActions'
 import { BookCover } from '../features/books/components/BookCard'
 import { BookRecommendations } from '../features/books/components/BookRecommendations'
 import { BookReviews } from '../features/books/components/BookReviews'
@@ -17,7 +18,12 @@ import { formatPrice } from '../utils/formatPrice'
 
 let recentlyViewed: Book[] = []
 
-function Details({ book, favoritesVersion }: { book: BookDetail; favoritesVersion: number }): ReactNode {
+interface DetailProps {
+  favoritesVersion: number
+  onCart: (feedback: CartFeedback) => void
+}
+
+function Details({ book, favoritesVersion, onCart }: DetailProps & { book: BookDetail }): ReactNode {
   const [reviews, setReviews] = useState(false)
   const [recent] = useState((): Book[] =>
     [book, ...recentlyViewed.filter((item: Book): boolean => item.id !== book.id)].slice(0, 5))
@@ -56,7 +62,7 @@ function Details({ book, favoritesVersion }: { book: BookDetail; favoritesVersio
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             ) : null)}
           </dl>
-          <BookActions key={favoritesVersion} book={book} />
+          <BookActions key={favoritesVersion} book={book} onCart={onCart} />
         </div>
       </section>
       <section className="detail-notes">
@@ -89,7 +95,7 @@ function Details({ book, favoritesVersion }: { book: BookDetail; favoritesVersio
   )
 }
 
-export function BookDetailPage({ id, favoritesVersion }: { id: string; favoritesVersion: number }): ReactNode {
+export function BookDetailPage({ id, favoritesVersion, onCart }: DetailProps & { id: string }): ReactNode {
   const bookId = Number(id)
   const valid = Number.isSafeInteger(bookId) && bookId > 0 && /^\d+$/.test(id)
   const load = useCallback((signal: AbortSignal): Promise<BookDetail> =>
@@ -98,5 +104,5 @@ export function BookDetailPage({ id, favoritesVersion }: { id: string; favorites
   if (!valid || missing) return <Status state="empty" message="Không tìm thấy sách." />
   if (error) return <Status state="error" message="Không thể tải thông tin sách." onRetry={retry} />
   if (!data) return <Status state="loading" message="Đang tải sách…" />
-  return <Details book={data} favoritesVersion={favoritesVersion} />
+  return <Details book={data} favoritesVersion={favoritesVersion} onCart={onCart} />
 }

@@ -1,139 +1,258 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faMagnifyingGlass, faCartShopping, faUser, faRightFromBracket } from '@fortawesome/free-solid-svg-icons'
-import { faHeart } from '@fortawesome/free-regular-svg-icons'
-import { useCallback, useEffect, useState } from 'react'
-import type { FormEvent, ReactNode } from 'react'
-import { useSelector } from 'react-redux'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import type { RootState } from '../app/store'
-import logo from '../assets/images/badun-logo.webp'
-import { StoreLayout } from '../components/layout/StoreLayout'
-import { Button } from '../components/ui/Button'
-import { Notice, Status } from '../components/ui/Feedback'
-import { Input, Select } from '../components/ui/Fields'
-import { ROUTES } from '../constants/routes'
-import { useRequest } from '../hooks/useRequest'
-import { HomePage } from './HomePage'
-import { BookDetailPage } from './BookDetailPage'
-import { logout } from '../features/auth/services/authService'
-import { getCart } from '../features/cart/services/shoppingService'
-import { ShoppingPanel } from '../features/cart/components/ShoppingPanel'
-import { getCategories, getCollections } from '../features/books/services/bookService'
-import type { Category } from '../features/books/services/bookService'
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faMagnifyingGlass,
+  faCartShopping,
+  faUser,
+  faRightFromBracket,
+} from "@fortawesome/free-solid-svg-icons";
+import { faHeart } from "@fortawesome/free-regular-svg-icons";
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
+import { useSelector } from "react-redux";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from "react-router-dom";
+import type { RootState } from "../app/store";
+import logo from "../assets/images/badun-logo.webp";
+import { StoreLayout } from "../components/layout/StoreLayout";
+import { Button } from "../components/ui/Button";
+import { Notice, Status } from "../components/ui/Feedback";
+import { Input, Select } from "../components/ui/Fields";
+import { ROUTES } from "../constants/routes";
+import { useRequest } from "../hooks/useRequest";
+import { HomePage } from "./HomePage";
+import { BookDetailPage } from "./BookDetailPage";
+import { logout } from "../features/auth/services/authService";
+import { ShoppingPanel } from "../features/cart/components/ShoppingPanel";
+import { getCart } from "../features/cart/services/shoppingService";
+import type { CartFeedback } from "../features/books/components/BookActions";
+import type { Panel } from "../features/cart/components/ShoppingPanel";
+import {
+  getCategories,
+  getCollections,
+} from "../features/books/services/bookService";
+import type { Category } from "../features/books/services/bookService";
 
 function SearchBox({ initial }: { initial: string }): ReactNode {
-  const [query, setQuery] = useState(initial)
-  const navigate = useNavigate()
+  const [query, setQuery] = useState(initial);
+  const navigate = useNavigate();
 
   function search(event: FormEvent<HTMLFormElement>): void {
-    event.preventDefault()
-    const q = query.trim()
-    navigate(q ? '/?q=' + encodeURIComponent(q) : '/?sort=newest')
+    event.preventDefault();
+    const q = query.trim();
+    navigate(q ? "/?q=" + encodeURIComponent(q) : "/?sort=newest");
   }
 
   return (
     <form className="store-search" role="search" onSubmit={search}>
-      <Input id="store-search" type="search" label="Tìm sách" placeholder="Tìm tên sách, tác giả…"
-        value={query} onChange={setQuery} />
+      <Input
+        id="store-search"
+        type="search"
+        label="Tìm sách"
+        placeholder="Tìm tên sách, tác giả…"
+        value={query}
+        onChange={setQuery}
+      />
       <button type="submit" className="search-submit" aria-label="Tìm">
         <FontAwesomeIcon icon={faMagnifyingGlass} />
       </button>
     </form>
-  )
+  );
 }
 
 export function Storefront(): ReactNode {
-  const { id } = useParams()
-  const [params] = useSearchParams()
-  const location = useLocation()
-  const navigate = useNavigate()
-  const user = useSelector((state: RootState) => state.auth.user)
-  const categories = useRequest(getCategories)
-  const collections = useRequest(getCollections)
-  const [panel, setPanel] = useState<'cart' | 'favorites' | null>(null)
-  const [cartCount, setCartCount] = useState<number | null>(null)
-  const userId = user?.id
+  const { id } = useParams();
+  const [params] = useSearchParams();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const user = useSelector((state: RootState) => state.auth.user);
+  const categories = useRequest(getCategories);
+  const collections = useRequest(getCollections);
+  const [panel, setPanel] = useState<Panel | null>(null);
+  const [cartCount, setCartCount] = useState<number | null>(null);
+  const [toast, setToast] = useState<{ id: number; feedback: CartFeedback } | null>(null);
+  const userId = user?.id;
   const loadCartCount = useCallback(async (signal: AbortSignal): Promise<number> => {
-    if (userId === undefined) return 0
-    const cart = await getCart(signal)
-    return cart.totalQuantity
-  }, [userId])
-  const initialCount = useRequest(loadCartCount)
-  const count = cartCount ?? initialCount.data ?? 0
-  const [note, setNote] = useState('')
-  const [logoutError, setLogoutError] = useState(false)
-  const [favoritesVersion, setFavoritesVersion] = useState(0)
-  const query = params.get('q') ?? ''
-  const links = [{ label: 'Trang chủ', path: ROUTES.HOME }, { label: 'Sách mới', path: '/?sort=newest' }]
-  const bestSellers = collections.data?.find((item: Category): boolean => item.slug === 'ban-chay')
-  if (bestSellers) links.push({ label: bestSellers.name, path: '/?collection=' + bestSellers.id })
-  for (const slug of ['van-hoc', 'thieu-nhi']) {
-    const category = categories.data?.find((item: Category): boolean => item.slug === slug)
-    if (category) links.push({ label: category.name, path: '/?categoryId=' + category.id })
+    if (userId === undefined) return 0;
+    const cart = await getCart(signal);
+    return cart.totalQuantity;
+  }, [userId]);
+  const initialCount = useRequest(loadCartCount);
+  const count = cartCount ?? initialCount.data ?? 0;
+  const [note, setNote] = useState("");
+  const [logoutError, setLogoutError] = useState(false);
+  const [favoritesVersion, setFavoritesVersion] = useState(0);
+  const query = params.get("q") ?? "";
+  const links = [
+    { label: "Trang chủ", path: ROUTES.HOME },
+    { label: "Sách mới", path: "/?sort=newest" },
+  ];
+  const bestSellers = collections.data?.find(
+    (item: Category): boolean => item.slug === "ban-chay",
+  );
+  if (bestSellers)
+    links.push({
+      label: bestSellers.name,
+      path: "/?collection=" + bestSellers.id,
+    });
+  for (const slug of ["van-hoc", "thieu-nhi"]) {
+    const category = categories.data?.find(
+      (item: Category): boolean => item.slug === slug,
+    );
+    if (category)
+      links.push({ label: category.name, path: "/?categoryId=" + category.id });
   }
 
   useEffect((): void => {
-    window.scrollTo(0, 0)
-  }, [location.pathname, location.search])
+    window.scrollTo(0, 0);
+  }, [location.pathname, location.search]);
 
-  function openPanel(name: 'cart' | 'favorites'): void {
+  function openPanel(name: "cart" | "favorites"): void {
     if (!user) {
-      navigate(ROUTES.LOGIN, { state: { from: location.pathname + location.search } })
-      return
+      navigate(ROUTES.LOGIN, {
+        state: { from: location.pathname + location.search },
+      });
+      return;
     }
-    setPanel(name)
+    setPanel(name);
+  }
+
+  function handleCart(feedback: CartFeedback): void {
+    if ("totalQuantity" in feedback) setCartCount(feedback.totalQuantity);
+    setToast({ id: Date.now(), feedback });
   }
 
   async function handleLogout(): Promise<void> {
-    setCartCount(null)
-    setNote('')
-    setLogoutError(false)
-    setFavoritesVersion(favoritesVersion + 1)
+    setCartCount(null);
+    setToast(null);
+    setNote("");
+    setLogoutError(false);
+    setFavoritesVersion(favoritesVersion + 1);
     try {
-      await logout()
+      await logout();
     } catch {
-      setLogoutError(true)
+      setLogoutError(true);
     }
   }
 
   const account = user ? (
     <>
       <span>{user.fullName || user.email}</span>
-      <Button variant="outline" label="Đăng xuất" onClick={handleLogout}><FontAwesomeIcon icon={faRightFromBracket} /></Button>
+      <Button variant="outline" label="Đăng xuất" onClick={handleLogout}>
+        <FontAwesomeIcon icon={faRightFromBracket} />
+      </Button>
     </>
-  ) : <Link to={ROUTES.LOGIN}><FontAwesomeIcon icon={faUser} /> <span>Đăng nhập</span></Link>
+  ) : (
+    <Link to={ROUTES.LOGIN}>
+      <FontAwesomeIcon icon={faUser} /> <span>Đăng nhập</span>
+    </Link>
+  );
 
   return (
     <StoreLayout
       brand={<img src={logo} alt="BaDun" width={92} height={92} />}
       homePath={ROUTES.HOME}
       links={links}
-      footerLinks={user ? links : [...links, { label: 'Đăng ký', path: ROUTES.REGISTER }]}
+      footerLinks={
+        user ? links : [...links, { label: "Đăng ký", path: ROUTES.REGISTER }]
+      }
       search={<SearchBox key={location.key} initial={query} />}
-      categories={categories.data && (
-        <Select id="store-category" label="Danh mục" value={params.get('categoryId') ?? ''}
-          options={[{ label: 'Tất cả sách', value: '' }, ...categories.data.map((item: Category) =>
-            ({ label: item.name, value: String(item.id) }))]}
-          onChange={(value: string): void => { navigate(value ? '/?categoryId=' + value : '/?sort=newest') }} />
-      )}
-      actions={(
+      categories={
+        categories.data && (
+          <Select
+            id="store-category"
+            label="Danh mục"
+            value={params.get("categoryId") ?? ""}
+            options={[
+              { label: "Tất cả sách", value: "" },
+              ...categories.data.map((item: Category) => ({
+                label: item.name,
+                value: String(item.id),
+              })),
+            ]}
+            onChange={(value: string): void => {
+              navigate(value ? "/?categoryId=" + value : "/?sort=newest");
+            }}
+          />
+        )
+      }
+      actions={
         <div className="actions store-actions">
-          <Button variant="outline" label="Sách yêu thích" onClick={(): void => openPanel('favorites')}><FontAwesomeIcon icon={faHeart} /></Button>
+          <Button
+            variant="outline"
+            label="Sách yêu thích"
+            onClick={(): void => openPanel("favorites")}
+          >
+            <FontAwesomeIcon icon={faHeart} />
+          </Button>
           {account}
-          <Button variant="outline" label={"Giỏ hàng, " + count + " cuốn"} onClick={(): void => openPanel('cart')}><FontAwesomeIcon icon={faCartShopping} /> <span className="cart-count" aria-hidden="true">{count}</span></Button>
+          <Button
+            variant="outline"
+            label={"Giỏ hàng, " + count + " cuốn"}
+            onClick={(): void => openPanel("cart")}
+          >
+            <FontAwesomeIcon icon={faCartShopping} />
+            <span className="cart-count" aria-hidden="true">{count}</span>
+          </Button>
+        </div>
+      }
+    >
+      {logoutError && (
+        <Notice tone="warning">
+          Đã đăng xuất trên trình duyệt. Không thể xác nhận với máy chủ.
+        </Notice>
+      )}
+      {categories.error && (
+        <Status
+          state="error"
+          message="Không thể tải danh mục."
+          onRetry={categories.retry}
+        />
+      )}
+      {collections.error && (
+        <Status
+          state="error"
+          message="Không thể tải bộ sưu tập."
+          onRetry={collections.retry}
+        />
+      )}
+      {id === undefined ? (
+        <HomePage
+          categories={categories.data ?? []}
+          collections={collections.data ?? []}
+        />
+      ) : (
+        <BookDetailPage
+          key={id}
+          id={id}
+          favoritesVersion={favoritesVersion}
+          onCart={handleCart}
+        />
+      )}
+      {toast && (
+        <div key={toast.id} className="cart-toast" onAnimationEnd={(): void => setToast(null)}>
+          {"error" in toast.feedback
+            ? <Notice tone="error">{toast.feedback.error}</Notice>
+            : <Notice tone="success">{toast.feedback.message}</Notice>}
         </div>
       )}
-    >
-      {logoutError && <Notice tone="warning">Đã đăng xuất trên trình duyệt. Không thể xác nhận với máy chủ.</Notice>}
-      {categories.error && <Status state="error" message="Không thể tải danh mục." onRetry={categories.retry} />}
-      {collections.error && <Status state="error" message="Không thể tải bộ sưu tập." onRetry={collections.retry} />}
-      {id === undefined
-        ? <HomePage categories={categories.data ?? []} collections={collections.data ?? []} />
-        : <BookDetailPage key={id} id={id} favoritesVersion={favoritesVersion} />}
-      {panel && user && <ShoppingPanel panel={panel} onCountChange={setCartCount} note={note} onNoteChange={setNote} onClose={(): void => {
-        if (panel === 'favorites') setFavoritesVersion(favoritesVersion + 1)
-        setPanel(null)
-      }} />}
+      {panel && user && (
+        <ShoppingPanel
+          panel={panel}
+          onCountChange={setCartCount}
+          note={note}
+          onNoteChange={setNote}
+          onClose={(): void => {
+            if (panel === "favorites")
+              setFavoritesVersion(favoritesVersion + 1);
+            setPanel(null);
+          }}
+        />
+      )}
     </StoreLayout>
-  )
+  );
 }
