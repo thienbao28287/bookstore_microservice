@@ -639,6 +639,24 @@
 
   .store-body { flex: 1; }
 
+  .book-shelf, .catalog { margin-top: var(--space-5); }
+  .shelf-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  .shelf-heading h2, .detail-notes h2 { color: var(--color-primary); font-weight: 600; }
+  .shelf-heading h2 { font-size: 1.625rem; }
+  .shelf-heading a { font-size: var(--text-small); font-weight: 600; }
+  .store-layout .book-grid { gap: 1.25rem; }
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    .book-shelf .book-grid .card:nth-child(n + 5) { display: none; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .book-shelf .book-grid .card:nth-child(n + 4) { display: none; }
+  }
   .book-grid .card { min-width: 0; padding: var(--field-padding) var(--space-3) var(--space-3); }
   .book-grid .book-card { gap: var(--space-2); }
   .book-grid .cover-link { padding: 0; background: var(--color-surface); }
