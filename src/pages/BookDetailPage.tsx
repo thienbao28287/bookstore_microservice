@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Button } from '../components/ui/Button'
 import { Status } from '../components/ui/Feedback'
 import { Badge, Card } from '../components/ui/Surfaces'
@@ -24,7 +24,9 @@ interface DetailProps {
 }
 
 function Details({ book, favoritesVersion, onCart }: DetailProps & { book: BookDetail }): ReactNode {
-  const [reviews, setReviews] = useState(false)
+  const [params] = useSearchParams()
+  const [reviews, setReviews] = useState(params.get('tab') === 'reviews')
+  const [reviewCount, setReviewCount] = useState(book.reviewCount)
   const [recent] = useState((): Book[] =>
     [book, ...recentlyViewed.filter((item: Book): boolean => item.id !== book.id)].slice(0, 5))
   useEffect((): void => {
@@ -71,9 +73,9 @@ function Details({ book, favoritesVersion, onCart }: DetailProps & { book: BookD
             <Button variant={reviews ? 'outline' : 'primary'} pressed={!reviews}
               onClick={(): void => setReviews(false)}>Thông tin chi tiết</Button>
             <Button variant={reviews ? 'primary' : 'outline'} pressed={reviews}
-              onClick={(): void => setReviews(true)}>Đánh giá ({book.reviewCount})</Button>
+              onClick={(): void => setReviews(true)}>Đánh giá ({reviewCount})</Button>
           </div>
-          {reviews ? <BookReviews bookId={book.id} /> : (
+          {reviews ? <BookReviews bookId={book.id} onCountChange={setReviewCount} /> : (
             <p className="book-description">{book.description || 'Chưa có mô tả cho sách này.'}</p>
           )}
         </Card>

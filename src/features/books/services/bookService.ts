@@ -1,4 +1,4 @@
-import { getData } from '../../../services/apiClient'
+import { apiClient, getData } from '../../../services/apiClient'
 import { ENDPOINTS } from '../../../services/endpoints'
 
 export interface Book {
@@ -43,7 +43,19 @@ export interface Review {
   id: number
   reviewerName: string
   rating: number
-  content: string
+  content: string | null
+  mine: boolean
+}
+
+export interface ReviewEligibility {
+  eligible: boolean
+  reason: string | null
+  existing: Review | null
+}
+
+export interface BookReviewPage {
+  reviews: Page<Review>
+  summary: { count: number; average: number }
 }
 
 export async function getCollections(signal: AbortSignal): Promise<Category[]> {
@@ -66,7 +78,18 @@ export async function getBook(id: number, signal: AbortSignal): Promise<BookDeta
   return getData<BookDetail>(ENDPOINTS.PRODUCTS.DETAIL(id), signal)
 }
 
-export async function getReviews(id: number, page: number, signal: AbortSignal): Promise<Page<Review>> {
-  const result = await getData<{ reviews: Page<Review> }>(ENDPOINTS.PRODUCTS.REVIEWS(id) + `?page=${page}`, signal)
-  return result.reviews
+export function getReviews(id: number, page: number, signal: AbortSignal): Promise<BookReviewPage> {
+  return getData<BookReviewPage>(ENDPOINTS.PRODUCTS.REVIEWS(id) + `?page=${page}`, signal)
+}
+
+export function getReviewEligibility(bookId: number, signal: AbortSignal): Promise<ReviewEligibility> {
+  return getData<ReviewEligibility>(ENDPOINTS.PRODUCTS.REVIEW_ELIGIBILITY + '?bookId=' + bookId, signal)
+}
+
+export async function submitReview(bookId: number, rating: number, content: string): Promise<Review> {
+  const response = await apiClient.post<{ success: boolean; data: Review }>(ENDPOINTS.PRODUCTS.SUBMIT_REVIEW, {
+    bookId, rating, content: content.trim() || undefined,
+  })
+  if (!response.data.success || !response.data.data) throw new Error('Không thể gửi đánh giá')
+  return response.data.data
 }

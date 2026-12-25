@@ -10,6 +10,8 @@ export const ENDPOINTS = {
     LIST: '/api/v1/books',
     DETAIL: (id: string | number): string => `/api/v1/books/${encodeURIComponent(id)}`,
     REVIEWS: (id: number): string => `/api/v1/books/${id}/reviews`,
+    REVIEW_ELIGIBILITY: '/api/v1/reviews/eligibility',
+    SUBMIT_REVIEW: '/api/v1/reviews',
     CATEGORIES: '/api/v1/categories',
     COLLECTIONS: '/api/v1/collections',
     COLLECTION_BOOKS: (id: number): string => `/api/v1/collections/${id}/books`,
