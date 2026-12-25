@@ -689,7 +689,7 @@
   .store-actions { grid-column: 3; grid-row: 1; justify-content: flex-end; font-size: var(--text-small); font-weight: 600; }
   .store-actions .btn:first-child { font-size: var(--text-body-large); border: none; padding: var(--space-1); }
   .store-actions a { display: flex; align-items: center; gap: var(--space-2); }
-  .store-actions > span { max-width: 10rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .store-actions > a span { max-width: 10rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
   .store-layout .store-actions .btn:has(.cart-count) {
     position: relative;
     width: var(--touch-target);
@@ -1062,7 +1062,7 @@
       font-size: var(--text-micro);
     }
     .store-layout .store-actions .btn:first-child { padding: var(--space-1); }
-    .store-layout .store-actions > span { display: none; }
+    .store-layout .store-actions > a span { display: none; }
     .store-layout .store-actions { flex-wrap: nowrap; }
     .store-layout .store-actions a { white-space: nowrap; gap: var(--space-1); }
     .store-layout .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--field-padding); }

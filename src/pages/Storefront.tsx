@@ -26,6 +26,7 @@ import { ROUTES } from "../constants/routes";
 import { useRequest } from "../hooks/useRequest";
 import { HomePage } from "./HomePage";
 import { BookDetailPage } from "./BookDetailPage";
+import { OrdersPage } from "./OrdersPage";
 import { logout } from "../features/auth/services/authService";
 import { ShoppingPanel } from "../features/cart/components/ShoppingPanel";
 import { getCart } from "../features/cart/services/shoppingService";
@@ -141,7 +142,10 @@ export function Storefront(): ReactNode {
 
   const account = user ? (
     <>
-      <span>{user.fullName || user.email}</span>
+      <Link to={ROUTES.ORDERS} aria-label="Đơn hàng của tôi" title="Đơn hàng của tôi">
+        <FontAwesomeIcon icon={faUser} />
+        <span>{user.fullName || user.email}</span>
+      </Link>
       <Button variant="outline" label="Đăng xuất" onClick={handleLogout}>
         <FontAwesomeIcon icon={faRightFromBracket} />
       </Button>
@@ -220,7 +224,9 @@ export function Storefront(): ReactNode {
           onRetry={collections.retry}
         />
       )}
-      {id === undefined ? (
+      {location.pathname === ROUTES.ORDERS || location.pathname.startsWith(ROUTES.ORDERS + "/") ? (
+        <OrdersPage id={id} />
+      ) : id === undefined ? (
         <HomePage
           categories={categories.data ?? []}
           collections={collections.data ?? []}

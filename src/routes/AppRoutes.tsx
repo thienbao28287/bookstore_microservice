@@ -20,14 +20,19 @@ export function AppRoutes(): ReactNode {
   if (expired) return <Navigate to={ROUTES.LOGIN} state="expired" replace />;
   const from: unknown = location.state?.from;
   const destination =
-    typeof from === "string" && /^\/(?:books\/\d+|\?.*|checkout)$/.test(from)
+    typeof from === "string" && /^\/(?:books\/\d+|\?.*|checkout|orders(?:\/\d+)?(?:\?.*)?)$/.test(from)
       ? from
       : ROUTES.HOME;
   const storefront = <Storefront />;
+  const orders = user ? storefront : (
+    <Navigate to={ROUTES.LOGIN} state={{ from: location.pathname + location.search }} replace />
+  );
   return (
     <Routes>
       <Route path={ROUTES.HOME} element={storefront} />
       <Route path={ROUTES.BOOK} element={storefront} />
+      <Route path={ROUTES.ORDERS} element={orders} />
+      <Route path={ROUTES.ORDER} element={orders} />
       <Route
         path={ROUTES.CHECKOUT}
         element={user ? <CheckoutPage /> : <Navigate to={ROUTES.LOGIN} state={{ from: ROUTES.CHECKOUT }} replace />}
