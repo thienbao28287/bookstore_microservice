@@ -1,6 +1,9 @@
 export const ENDPOINTS = {
   AUTH: {
-    LOGIN: '/auth/login',
+    REGISTER: '/api/v1/auth/register',
+    LOGIN: '/api/v1/auth/login',
+    REFRESH: '/api/v1/auth/refresh',
+    LOGOUT: '/api/v1/auth/logout',
   },
   PRODUCTS: {
     LIST: '/products',
