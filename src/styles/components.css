@@ -163,6 +163,67 @@
     line-height: 1.25;
   }
 
+  .field-password {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-password .field-control,
+  .password-toggle {
+    grid-area: 1 / 1;
+  }
+
+  .field-password .field-control {
+    padding-inline-end: var(--touch-target);
+  }
+
+  .field-password input::-ms-reveal {
+    display: none;
+  }
+
+  .password-toggle {
+    position: relative;
+    justify-self: end;
+    align-self: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted);
+  }
+
+  .password-toggle:hover,
+  .password-toggle:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .password-toggle span {
+    display: grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 75% 0;
+    transform: rotate(45deg);
+  }
+
+  .password-toggle span::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: var(--radius-circle);
+    background: currentColor;
+  }
+
+  .field-password input[type="text"] ~ .password-toggle::after {
+    content: "";
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+
   .description-band, .collection-band {
     background: var(--color-house);
     color: var(--color-on-dark);

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Input as InputPrimitive } from '@base-ui/react/input'
 import { Select as SelectPrimitive } from '@base-ui/react/select'
@@ -21,13 +22,16 @@ interface InputProps extends FieldProps {
 export function Input({
   id, label, value, onChange, type = 'text', error, disabled, required, placeholder,
 }: InputProps): ReactNode {
+  const [visible, setVisible] = useState(false)
+  const isPassword = type === 'password'
+
   return (
-    <div className="field">
+    <div className={isPassword ? 'field field-password' : 'field'}>
       <InputPrimitive
         data-slot="input"
         id={id}
         className="field-control"
-        type={type}
+        type={isPassword && visible ? 'text' : type}
         placeholder={placeholder ?? ' '}
         value={value}
         onValueChange={onChange}
@@ -37,6 +41,18 @@ export function Input({
         required={required}
       />
       <label className={placeholder ? 'sr-only' : 'field-label'} htmlFor={id}>{label}</label>
+      {isPassword && (
+        <button
+          type="button"
+          className="password-toggle"
+          aria-controls={id}
+          aria-label={visible ? 'Ẩn ' + label.toLowerCase() : 'Hiện ' + label.toLowerCase()}
+          disabled={disabled}
+          onClick={(): void => setVisible(!visible)}
+        >
+          <span aria-hidden="true" />
+        </button>
+      )}
       {error && <p id={id + '-error'} className="field-error" role="alert">{error}</p>}
     </div>
   )
