@@ -16,6 +16,14 @@ export function Notice({ children, tone = 'info' }: NoticeProps): ReactNode {
   )
 }
 
+export function Toast({ children, tone, onClose }: NoticeProps & { onClose: () => void }): ReactNode {
+  return (
+    <div className="cart-toast" onAnimationEnd={onClose}>
+      <Notice tone={tone}>{children}</Notice>
+    </div>
+  )
+}
+
 interface StatusProps {
   state: 'loading' | 'empty' | 'error' | 'success'
   message: string
