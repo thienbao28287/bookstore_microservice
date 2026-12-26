@@ -19,15 +19,17 @@ interface CartLineProps {
   busy: boolean
   onChange: (quantity: number) => void
   onRemove: () => void
+  onFadeOut?: () => void
   onClose: () => void
 }
 
-function CartLine({ item, busy, onChange, onRemove, onClose }: CartLineProps): ReactNode {
+function CartLine({ item, busy, onChange, onRemove, onClose, onFadeOut }: CartLineProps): ReactNode {
   const listPrice = item.listPrice ?? item.price
   const discount = listPrice > item.price ? Math.round((1 - item.price / listPrice) * 100) : 0
   const max = Math.min(item.stock, MAX_CART_QUANTITY)
   return (
-    <div className="cart-row">
+    <div className={onFadeOut ? 'cart-row cart-row-leaving' : 'cart-row'} inert={!!onFadeOut}
+      onAnimationEnd={onFadeOut}>
       <Link className="cart-book" to={ROUTES.book(item.bookId)} onClick={onClose}>
         <BookCover book={item} />
         <div>
@@ -65,6 +67,7 @@ export function CartSummary({ initial, onCountChange, note, onNoteChange, onClos
   const navigate = useNavigate()
   const location = useLocation()
   const [cart, setCart] = useState(initial)
+  const [removal, setRemoval] = useState<{ id: number; updated: Cart } | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const previousControl = useRef<HTMLElement | null>(null)
@@ -81,6 +84,14 @@ export function CartSummary({ initial, onCountChange, note, onNoteChange, onClos
     previousControl.current = null
   }, [busy])
 
+  function applyCart(updated: Cart): void {
+    setCart(updated)
+    setRemoval(null)
+    setBusy(false)
+    onCountChange(updated.totalQuantity)
+    if (!updated.items.length) onNoteChange('')
+  }
+
   async function changeItem(bookId: number, quantity?: number): Promise<void> {
     if (busy) return
     previousControl.current = document.querySelector<HTMLElement>(':focus')
@@ -90,14 +101,15 @@ export function CartSummary({ initial, onCountChange, note, onNoteChange, onClos
       const updated = quantity === undefined
         ? await removeFromCart(bookId)
         : await updateCartItem(bookId, quantity)
-      setCart(updated)
-      onCountChange(updated.totalQuantity)
-      if (!updated.items.length) onNoteChange('')
+      if (quantity === undefined && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        setRemoval({ id: bookId, updated })
+      } else {
+        applyCart(updated)
+      }
     } catch (cause: unknown) {
       setError(axios.isAxiosError(cause) && cause.response?.status === 409
         ? 'Tồn kho đã thay đổi. Vui lòng mở lại giỏ hàng để kiểm tra.'
         : 'Không thể cập nhật giỏ hàng. Vui lòng thử lại.')
-    } finally {
       setBusy(false)
     }
   }
@@ -123,6 +135,7 @@ export function CartSummary({ initial, onCountChange, note, onNoteChange, onClos
             </div>
             {cart.items.map((item: CartItem): ReactNode => (
               <CartLine key={item.bookId} item={item} busy={busy} onClose={onClose}
+                onFadeOut={removal?.id === item.bookId ? (): void => applyCart(removal.updated) : undefined}
                 onChange={(quantity: number): void => { void changeItem(item.bookId, quantity) }}
                 onRemove={(): void => { void changeItem(item.bookId) }} />
             ))}
