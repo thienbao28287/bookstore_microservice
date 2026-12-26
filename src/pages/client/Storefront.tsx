@@ -155,9 +155,7 @@ export function Storefront(): ReactNode {
       brand={<img src={logo} alt="BaDun" width={92} height={92} />}
       homePath={ROUTES.HOME}
       links={links}
-      footerLinks={
-        user ? links : [...links, { label: "Đăng ký", path: ROUTES.REGISTER }]
-      }
+      signedIn={Boolean(user)}
       search={<SearchBox key={location.key} initial={query} />}
       categories={
         categories.data && (

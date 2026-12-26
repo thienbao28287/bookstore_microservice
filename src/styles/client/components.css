@@ -232,9 +232,55 @@
   .store-links [data-slot="select-value"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .select-positioner:has(.select-popup) { min-width: min(12rem, var(--available-width)); }
   .store-layout .store-body { padding-block: 0 var(--space-6); }
-  .store-footer { flex-wrap: wrap; }
-  .store-footer strong { display: flex; align-items: center; }
-  .store-footer img { filter: brightness(0) invert(1); }
+  .store-footer {
+    display: block;
+    padding-block: var(--space-5);
+    font-size: var(--text-small);
+    line-height: var(--leading-relaxed);
+  }
+  .store-footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr);
+    gap: var(--space-5);
+    max-width: calc(var(--column-xlarge) - 2 * var(--page-gutter));
+    margin-inline: auto;
+  }
+  .store-footer :is(nav, address) {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--space-2);
+    font-style: normal;
+    color: var(--color-on-dark-muted);
+  }
+  .store-footer h2 {
+    font-size: var(--text-body);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-on-dark);
+    margin-bottom: var(--space-2);
+  }
+  .store-footer a:hover { color: var(--color-mint); text-underline-offset: var(--space-1); }
+  .store-footer svg { color: var(--color-mint); }
+  .store-footer address svg { margin-right: var(--space-2); }
+  .footer-brand > a { display: inline-block; margin-bottom: var(--space-3); }
+  .footer-brand img { filter: brightness(0) invert(1); }
+  .footer-brand nav { display: flex; flex-wrap: wrap; }
+  .footer-brand nav a {
+    display: grid;
+    place-items: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    border-radius: var(--radius-circle);
+    background: var(--white-10);
+  }
+  .footer-brand nav a:hover { background: var(--white-20); }
+  .footer-brand nav img { height: var(--space-3); }
+  @media (max-width: 1023px) {
+    .store-footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 599px) {
+    .store-footer-content { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  }
 
   .literature-banner {
     margin-inline: calc(-1 * var(--page-gutter));

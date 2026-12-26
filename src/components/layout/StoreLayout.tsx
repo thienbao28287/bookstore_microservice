@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "../ui/Button";
+import { StoreFooter } from "./StoreFooter";
 
 export interface MenuItem {
   label: string;
@@ -15,7 +16,7 @@ interface StoreLayoutProps {
   brand: ReactNode;
   homePath: string;
   links: MenuItem[];
-  footerLinks: MenuItem[];
+  signedIn: boolean;
   actions?: ReactNode;
   search?: ReactNode;
   categories?: ReactNode;
@@ -26,7 +27,7 @@ export function StoreLayout({
   brand,
   homePath,
   links,
-  footerLinks,
+  signedIn,
   actions,
   search,
   categories,
@@ -78,16 +79,7 @@ export function StoreLayout({
         {actions}
       </header>
       <div className="store-body">{children}</div>
-      <footer className="store-footer">
-        <strong>{brand}</strong>
-        {footerLinks.map(
-          (link: MenuItem): ReactNode => (
-            <Link key={link.path} to={link.path}>
-              {link.label}
-            </Link>
-          ),
-        )}
-      </footer>
+      <StoreFooter brand={brand} homePath={homePath} links={links} signedIn={signedIn} />
     </div>
   );
 }
