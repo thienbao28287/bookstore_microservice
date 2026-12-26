@@ -13,6 +13,8 @@ export const ENDPOINTS = {
     ORDER_COUNTS: '/api/v1/admin/orders/counts',
     ORDER: (id: number): string => `/api/v1/admin/orders/${id}`,
     ORDER_STATUS: (id: number): string => `/api/v1/admin/orders/${id}/status`,
+    PROMOTIONS: '/api/v1/admin/promotions',
+    PROMOTION: (id: number): string => `/api/v1/admin/promotions/${id}`,
   },
   PROFILE: '/api/v1/me',
   CHANGE_PASSWORD: '/api/v1/me/password',
