@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ROUTES } from '../constants/routes'
-import { OrderHistory, OrderDetails } from '../features/orders/components/OrderHistory'
+import { OrderHistory, OrderDetails } from '../features/client/orders/components/OrderHistory'
 
 export function OrdersPage({ id }: { id?: string }): ReactNode {
   return (

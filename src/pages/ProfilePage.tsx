@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Status } from '../components/ui/Feedback'
 import { ROUTES } from '../constants/routes'
-import { PasswordForm } from '../features/auth/components/PasswordForm'
-import { ProfileForm } from '../features/profile/components/ProfileForm'
-import { getProfile } from '../features/profile/services/profileService'
+import { PasswordForm } from '../features/client/auth/components/PasswordForm'
+import { ProfileForm } from '../features/client/profile/components/ProfileForm'
+import { getProfile } from '../features/client/profile/services/profileService'
 import { useRequest } from '../hooks/useRequest'
 
 function ProfileDetails(): ReactNode {

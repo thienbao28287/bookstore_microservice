@@ -2,7 +2,7 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../app/store";
-import { setUser } from "../features/auth/slices/authSlice";
+import { setUser } from "../features/client/auth/slices/authSlice";
 import { ROUTES } from "../constants/routes";
 import { Storefront } from "../pages/Storefront";
 import { AuthPage } from "../pages/AuthPage";

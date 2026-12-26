@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { BookCatalog } from '../features/books/components/BookCatalog'
-import { HomeShelves } from '../features/books/components/HomeShelves'
-import type { Category } from '../features/books/services/bookService'
+import { BookCatalog } from '../features/client/books/components/BookCatalog'
+import { HomeShelves } from '../features/client/books/components/HomeShelves'
+import type { Category } from '../features/client/books/services/bookService'
 
 interface HomeProps {
   categories: Category[]

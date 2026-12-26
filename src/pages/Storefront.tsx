@@ -30,16 +30,16 @@ import { HomePage } from "./HomePage";
 import { BookDetailPage } from "./BookDetailPage";
 import { OrdersPage } from "./OrdersPage";
 import { ProfilePage } from "./ProfilePage";
-import { logout } from "../features/auth/services/authService";
-import { ShoppingPanel } from "../features/cart/components/ShoppingPanel";
-import { getCart } from "../features/cart/services/shoppingService";
-import type { CartFeedback } from "../features/books/components/BookActions";
-import type { Panel } from "../features/cart/components/ShoppingPanel";
+import { logout } from "../features/client/auth/services/authService";
+import { ShoppingPanel } from "../features/client/cart/components/ShoppingPanel";
+import { getCart } from "../features/client/cart/services/shoppingService";
+import type { CartFeedback } from "../features/client/books/components/BookActions";
+import type { Panel } from "../features/client/cart/components/ShoppingPanel";
 import {
   getCategories,
   getCollections,
-} from "../features/books/services/bookService";
-import type { Category } from "../features/books/services/bookService";
+} from "../features/client/books/services/bookService";
+import type { Category } from "../features/client/books/services/bookService";
 
 function SearchBox({ initial }: { initial: string }): ReactNode {
   const [query, setQuery] = useState(initial);

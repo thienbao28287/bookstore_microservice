@@ -3,8 +3,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import logo from '../assets/images/badun-logo.webp'
 import { Status } from '../components/ui/Feedback'
 import { ROUTES } from '../constants/routes'
-import { CheckoutForm } from '../features/checkout/components/CheckoutForm'
-import { getProfile } from '../features/profile/services/profileService'
+import { CheckoutForm } from '../features/client/checkout/components/CheckoutForm'
+import { getProfile } from '../features/client/profile/services/profileService'
 import { useRequest } from '../hooks/useRequest'
 
 export function CheckoutPage(): ReactNode {
