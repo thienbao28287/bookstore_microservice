@@ -2,3 +2,5 @@
 @import "./styles/variables.css";
 @import "./styles/global.css";
 @import "./styles/components.css";
+@import "./styles/client/components.css";
+@import "./styles/admin/components.css";

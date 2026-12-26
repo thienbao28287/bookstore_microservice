@@ -18,28 +18,28 @@ import {
   useParams,
   useSearchParams,
 } from "react-router-dom";
-import type { RootState } from "../app/store";
-import logo from "../assets/images/badun-logo.webp";
-import { StoreLayout } from "../components/layout/StoreLayout";
-import { Button } from "../components/ui/Button";
-import { Notice, Status, Toast } from "../components/ui/Feedback";
-import { Input, Select } from "../components/ui/Fields";
-import { ROUTES } from "../constants/routes";
-import { useRequest } from "../hooks/useRequest";
+import type { RootState } from "../../app/store";
+import logo from "../../assets/images/badun-logo.webp";
+import { StoreLayout } from "../../components/layout/StoreLayout";
+import { Button } from "../../components/ui/Button";
+import { Notice, Status, Toast } from "../../components/ui/Feedback";
+import { Input, Select } from "../../components/ui/Fields";
+import { ROUTES } from "../../constants/routes";
+import { useRequest } from "../../hooks/useRequest";
 import { HomePage } from "./HomePage";
 import { BookDetailPage } from "./BookDetailPage";
 import { OrdersPage } from "./OrdersPage";
 import { ProfilePage } from "./ProfilePage";
-import { logout } from "../features/client/auth/services/authService";
-import { ShoppingPanel } from "../features/client/cart/components/ShoppingPanel";
-import { getCart } from "../features/client/cart/services/shoppingService";
-import type { CartFeedback } from "../features/client/books/components/BookActions";
-import type { Panel } from "../features/client/cart/components/ShoppingPanel";
+import { logout } from "../../features/client/auth/services/authService";
+import { ShoppingPanel } from "../../features/client/cart/components/ShoppingPanel";
+import { getCart } from "../../features/client/cart/services/shoppingService";
+import type { CartFeedback } from "../../features/client/books/components/BookActions";
+import type { Panel } from "../../features/client/cart/components/ShoppingPanel";
 import {
   getCategories,
   getCollections,
-} from "../features/client/books/services/bookService";
-import type { Category } from "../features/client/books/services/bookService";
+} from "../../features/client/books/services/bookService";
+import type { Category } from "../../features/client/books/services/bookService";
 
 function SearchBox({ initial }: { initial: string }): ReactNode {
   const [query, setQuery] = useState(initial);

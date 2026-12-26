@@ -1,4 +1,5 @@
 export const ROUTES = {
+  ADMIN: '/admin',
   HOME: '/',
   CHECKOUT: '/checkout',
   PROFILE: '/profile',
