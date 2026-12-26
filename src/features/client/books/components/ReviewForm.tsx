@@ -1,4 +1,4 @@
-import { faStar } from '@fortawesome/free-solid-svg-icons'
+import { faStar } from '../../../../assets/icons'
 import { faStar as faStarOutline } from '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { zodResolver } from '@hookform/resolvers/zod'

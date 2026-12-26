@@ -1,4 +1,5 @@
-import { faBox, faKey, faUser } from '@fortawesome/free-solid-svg-icons'
+import { faBox, faUser } from '../../assets/icons'
+import { faKey } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import type { ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'

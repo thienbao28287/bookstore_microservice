@@ -1,6 +1,5 @@
+import { faHeart, faHeartOutline, faStar } from '../../../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faStar, faHeart } from '@fortawesome/free-solid-svg-icons'
-import { faHeart as faHeartOutline } from '@fortawesome/free-regular-svg-icons'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'

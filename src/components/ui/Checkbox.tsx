@@ -1,5 +1,5 @@
+import { faCheck } from '../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck } from '@fortawesome/free-solid-svg-icons'
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import type { ReactNode } from "react";
 

@@ -1,5 +1,6 @@
+import { faChevronLeft, faChevronRight } from '../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronLeft, faChevronRight, faEllipsis } from '@fortawesome/free-solid-svg-icons'
+import { faEllipsis } from '@fortawesome/free-solid-svg-icons'
 import type { ReactNode } from 'react'
 
 // Adapted from https://ui.shadcn.com/docs/components/base/pagination

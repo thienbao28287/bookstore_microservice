@@ -1,5 +1,5 @@
+import { faBook } from '../../../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faBook } from '@fortawesome/free-solid-svg-icons'
 import type { ReactNode } from 'react'
 import { RadioGroup, RadioGroupItem } from '../../../../components/ui/RadioGroup'
 import { formatPrice } from '../../../../utils/formatPrice'

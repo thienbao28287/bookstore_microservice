@@ -1,5 +1,5 @@
+import { faCheck, faChevronDown } from '../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faChevronDown, faCheck } from '@fortawesome/free-solid-svg-icons'
 import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons'
 import { useState } from 'react'
 import type { ReactNode } from 'react'

@@ -1,5 +1,5 @@
+import { faCheck, faChevronDown } from '../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck, faChevronDown } from '@fortawesome/free-solid-svg-icons'
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox'
 import type { ReactNode } from 'react'
 import type { SelectOption } from './Fields'

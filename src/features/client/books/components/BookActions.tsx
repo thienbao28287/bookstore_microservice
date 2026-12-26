@@ -1,6 +1,5 @@
+import { faCartShopping, faHeart, faHeartOutline } from '../../../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCartShopping, faHeart } from '@fortawesome/free-solid-svg-icons'
-import { faHeart as faHeartOutline } from '@fortawesome/free-regular-svg-icons'
 import { useCallback, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useSelector } from 'react-redux'

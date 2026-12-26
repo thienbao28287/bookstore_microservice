@@ -1,4 +1,5 @@
-import { faChevronDown, faSliders } from '@fortawesome/free-solid-svg-icons'
+import { faChevronDown } from '../../../../assets/icons'
+import { faSliders } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useState } from 'react'
 import type { ReactNode } from 'react'

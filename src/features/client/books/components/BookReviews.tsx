@@ -1,5 +1,5 @@
+import { faStar } from '../../../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faStar } from '@fortawesome/free-solid-svg-icons'
 import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useSelector } from 'react-redux'
