@@ -9,6 +9,7 @@ import { AdminPage } from "../pages/admin/AdminPage";
 import { CategoriesPage } from "../pages/admin/CategoriesPage";
 import { BooksPage } from "../pages/admin/BooksPage";
 import { InventoryPage } from "../pages/admin/InventoryPage";
+import { AdminOrdersPage } from "../pages/admin/AdminOrdersPage";
 import { ClientRoutes } from "./client/ClientRoutes";
 import type { ReactNode } from "react";
 
@@ -28,6 +29,7 @@ export function AppRoutes(): ReactNode {
         <Route path={ROUTES.ADMIN_CATEGORIES} element={<CategoriesPage />} />
         <Route path={ROUTES.ADMIN_BOOKS} element={<BooksPage />} />
         <Route path={ROUTES.ADMIN_INVENTORY} element={<InventoryPage />} />
+        <Route path={ROUTES.ADMIN_ORDERS} element={<AdminOrdersPage />} />
       </Route>
       <Route path="/*" element={<ClientRoutes />} />
     </Routes>
