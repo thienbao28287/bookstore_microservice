@@ -322,6 +322,27 @@
   .shelf-heading h2 { font-size: 1.625rem; }
   .shelf-heading a { font-size: var(--text-small); font-weight: 600; }
   .store-layout .book-grid { gap: 1.25rem; }
+  .fading-list { position: relative; }
+  .list-outgoing { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .book-shelf .book-grid, .list-current, .author-book, .cart-list, .checkout-items, .card > .order-row {
+      animation: image-fade var(--image-fade);
+    }
+    .list-outgoing {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      pointer-events: none;
+      animation: book-fade-out var(--image-fade) both;
+    }
+  }
+  @keyframes book-fade-out {
+    to { opacity: 0; }
+  }
+  .cart-row-leaving { animation: book-fade-out var(--image-fade) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .cart-row-leaving { animation-duration: 1ms; }
+  }
   @media (min-width: 1024px) and (max-width: 1439px) {
     .book-shelf .book-grid .card:nth-child(n + 5) { display: none; }
   }

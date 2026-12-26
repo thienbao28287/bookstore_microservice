@@ -115,7 +115,7 @@
   --shadow-floating: 0 0 6px rgb(0 0 0 / 24%), 0 8px 12px rgb(0 0 0 / 14%);
   --button-active-scale: 0.95;
   --transition-base: 0.2s ease;
-  --image-fade: 0.3s ease-in;
+  --image-fade: 0.2s ease-in;
 }
 
 @media (min-width: 480px) {
