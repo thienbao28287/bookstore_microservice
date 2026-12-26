@@ -3,6 +3,8 @@ export const ENDPOINTS = {
     STATISTICS: '/api/v1/admin/statistics',
     CATEGORIES: '/api/v1/admin/categories',
     CATEGORY: (id: number): string => `/api/v1/admin/categories/${id}`,
+    BOOKS: '/api/v1/admin/books',
+    BOOK: (id: number): string => `/api/v1/admin/books/${id}`,
   },
   PROFILE: '/api/v1/me',
   CHANGE_PASSWORD: '/api/v1/me/password',
