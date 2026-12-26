@@ -1,6 +1,7 @@
 export const ROUTES = {
   ADMIN: '/admin',
   ADMIN_CATEGORIES: '/admin/categories',
+  ADMIN_BOOKS: '/admin/books',
   HOME: '/',
   CHECKOUT: '/checkout',
   PROFILE: '/profile',

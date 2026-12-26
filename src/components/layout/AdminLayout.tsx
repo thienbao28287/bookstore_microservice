@@ -13,7 +13,7 @@ import { AccountMenu } from './AccountMenu'
 const links = [
   { label: 'Tổng quan', icon: faChartLine, path: ROUTES.ADMIN },
   { label: 'Danh mục', icon: faList, path: ROUTES.ADMIN_CATEGORIES },
-  { label: 'Sách', icon: faBook },
+  { label: 'Sách', icon: faBook, path: ROUTES.ADMIN_BOOKS },
   { label: 'Tồn kho', icon: faBoxesStacked },
   { label: 'Đơn hàng', icon: faBox },
   { label: 'Khuyến mãi', icon: faTag },
