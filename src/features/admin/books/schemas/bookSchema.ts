@@ -7,8 +7,8 @@ export const statusLabels = {
   INACTIVE: 'Ngừng kinh doanh',
 }
 
-const money = z.string().regex(/^\d{1,10}(\.\d{1,2})?$/, 'Nhập giá không âm, tối đa 2 chữ số thập phân')
-const integer = z.string().regex(/^\d+$/, 'Nhập số nguyên không âm')
+export const money = z.string().regex(/^\d{1,10}(\.\d{1,2})?$/, 'Nhập giá không âm, tối đa 2 chữ số thập phân')
+export const integer = z.string().regex(/^\d+$/, 'Nhập số nguyên không âm')
   .refine((value: string): boolean => Number(value) <= 2147483647, 'Giá trị quá lớn')
 
 export const bookSchema = z.object({
