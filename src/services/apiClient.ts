@@ -23,6 +23,7 @@ interface SessionRequest extends InternalAxiosRequestConfig {
 export function configureBearerSession(
   getSession: () => { id: number; accessToken: string } | null,
   refresh: () => Promise<void>,
+  expire: () => void,
 ): void {
   const authPaths: string[] = Object.values(ENDPOINTS.AUTH)
   apiClient.interceptors.request.use((config: SessionRequest): SessionRequest => {
@@ -38,7 +39,14 @@ export function configureBearerSession(
     if (!axios.isAxiosError(error) || error.response?.status !== 401) throw error
     const config: SessionRequest | undefined = error.config
     const session = getSession()
-    if (!config || !session || config.retried || config.sessionId !== session.id) {
+    if (!config || !config.url?.startsWith('/api/v1/') || authPaths.includes(config.url)) throw error
+    if (!session) {
+      if (config.sessionId === undefined) expire()
+      throw error
+    }
+    if (config.sessionId !== session.id) throw error
+    if (config.retried) {
+      expire()
       throw error
     }
 

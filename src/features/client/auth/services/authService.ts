@@ -95,10 +95,7 @@ async function refreshSession(current: Session): Promise<void> {
     current.refreshToken = refreshToken
     store.dispatch(setUser(user))
   } catch (error: unknown) {
-    if (session === current) {
-      session = null
-      store.dispatch(expireSession())
-    }
+    if (session === current) expire()
     throw error
   } finally {
     current.refreshing = undefined
@@ -111,7 +108,12 @@ function refresh(): Promise<void> {
   return session.refreshing
 }
 
-configureBearerSession((): Session | null => session, refresh)
+function expire(): void {
+  session = null
+  if (store.getState().auth.user) store.dispatch(expireSession())
+}
+
+configureBearerSession((): Session | null => session, refresh, expire)
 
 export async function logout(): Promise<void> {
   const current = session

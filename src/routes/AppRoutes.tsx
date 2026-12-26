@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../app/store";
@@ -13,10 +13,12 @@ import type { ReactNode } from "react";
 export function AppRoutes(): ReactNode {
   const expired = useSelector((state: RootState) => state.auth.expired);
   const dispatch = useDispatch<AppDispatch>();
+  const location = useLocation();
+  const expiredLogin = location.pathname === ROUTES.LOGIN && location.state === "expired";
   useEffect((): void => {
-    if (expired) dispatch(setUser(null));
-  }, [expired, dispatch]);
-  if (expired) return <Navigate to={ROUTES.LOGIN} state="expired" replace />;
+    if (expired && expiredLogin) dispatch(setUser(null));
+  }, [expired, expiredLogin, dispatch]);
+  if (expired && !expiredLogin) return <Navigate to={ROUTES.LOGIN} state="expired" replace />;
   return (
     <Routes>
       <Route element={<AdminRoutes />}>
