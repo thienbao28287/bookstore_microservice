@@ -5,6 +5,8 @@ import type { AppDispatch, RootState } from "../app/store";
 import { setUser } from "../features/client/auth/slices/authSlice";
 import { ROUTES } from "../constants/routes";
 import { AdminRoutes } from "./admin/AdminRoutes";
+import { AdminPage } from "../pages/admin/AdminPage";
+import { CategoriesPage } from "../pages/admin/CategoriesPage";
 import { ClientRoutes } from "./client/ClientRoutes";
 import type { ReactNode } from "react";
 
@@ -17,7 +19,10 @@ export function AppRoutes(): ReactNode {
   if (expired) return <Navigate to={ROUTES.LOGIN} state="expired" replace />;
   return (
     <Routes>
-      <Route path={ROUTES.ADMIN} element={<AdminRoutes />} />
+      <Route element={<AdminRoutes />}>
+        <Route path={ROUTES.ADMIN} element={<AdminPage />} />
+        <Route path={ROUTES.ADMIN_CATEGORIES} element={<CategoriesPage />} />
+      </Route>
       <Route path="/*" element={<ClientRoutes />} />
     </Routes>
   );
