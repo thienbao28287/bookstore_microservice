@@ -1,6 +1,6 @@
-import { faCheck, faChevronDown } from '../../assets/icons'
+import { faCheck, faChevronDown, faEye } from '../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faEye, faEyeSlash } from '@fortawesome/free-regular-svg-icons'
+import { faEyeSlash } from '@fortawesome/free-regular-svg-icons'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Input as InputPrimitive } from '@base-ui/react/input'

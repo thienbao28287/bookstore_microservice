@@ -10,6 +10,7 @@ export {
   faChevronRight,
   faHeart,
   faMagnifyingGlass,
+  faPen,
   faPlus,
   faRightFromBracket,
   faSpinner,
@@ -21,6 +22,7 @@ export {
 } from '@fortawesome/free-solid-svg-icons'
 
 export {
+  faEye,
   faHeart as faHeartOutline,
   faUser as faUserOutline,
 } from '@fortawesome/free-regular-svg-icons'

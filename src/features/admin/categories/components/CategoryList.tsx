@@ -1,8 +1,8 @@
-import { faCircleInfo, faPen } from '@fortawesome/free-solid-svg-icons'
+import { faCircleInfo } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { faMagnifyingGlass, faTrashCan } from '../../../../assets/icons'
+import { faMagnifyingGlass, faPen, faTrashCan } from '../../../../assets/icons'
 import { Status } from '../../../../components/ui/Feedback'
 import { Input, Select } from '../../../../components/ui/Fields'
 import { Pagination } from '../../../../components/ui/Pagination'
@@ -50,11 +50,11 @@ export function CategoryList({ categories, onEdit, onDelete }: ListProps): React
   }
 
   return (
-    <section className="card category-panel" aria-label="Danh sách danh mục">
-      <div className="category-filters">
-        <div className="category-search">
+    <section className="card admin-list" aria-label="Danh sách danh mục">
+      <div className="admin-filters">
+        <div className="admin-search">
           <FontAwesomeIcon icon={faMagnifyingGlass} />
-          <Input id="category-search" type="search" label="Tìm danh mục" placeholder="Tìm danh mục"
+          <Input id="admin-search" type="search" label="Tìm danh mục" placeholder="Tìm danh mục"
             value={query} onChange={changeQuery} />
         </div>
         <Select id="category-status" label="Trạng thái" options={options} value={status} onChange={changeStatus} />
@@ -63,7 +63,7 @@ export function CategoryList({ categories, onEdit, onDelete }: ListProps): React
         <Status state="empty" message={categories.length ? 'Không tìm thấy danh mục phù hợp.' : 'Chưa có danh mục.'} />
       ) : (
         <>
-          <table className="category-table" aria-label="Danh mục sách">
+          <table className="admin-table category-table" aria-label="Danh mục sách">
             <thead>
               <tr>
                 <th scope="col">Tên danh mục</th><th scope="col">Mô tả</th><th scope="col">Số sách</th>
@@ -79,7 +79,7 @@ export function CategoryList({ categories, onEdit, onDelete }: ListProps): React
                   <td><Badge tone={category.active ? 'success' : 'neutral'}>
                     {category.active ? 'Đang hiển thị' : 'Đã ẩn'}
                   </Badge></td>
-                  <td>
+                  <td className="admin-row-actions">
                     <button type="button" aria-label={'Sửa ' + category.name} title="Sửa danh mục"
                       onClick={(): void => onEdit(category)}>
                       <FontAwesomeIcon icon={faPen} />
@@ -94,7 +94,7 @@ export function CategoryList({ categories, onEdit, onDelete }: ListProps): React
               ))}
             </tbody>
           </table>
-          <div className="category-footer">
+          <div className="admin-list-footer">
             <p className="category-hint"><FontAwesomeIcon icon={faCircleInfo} /> Chỉ có thể xóa danh mục chưa có sách.</p>
             <Pagination page={page} pageCount={pageCount} onChange={setPage} />
           </div>
