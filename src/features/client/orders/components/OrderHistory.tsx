@@ -4,6 +4,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Notice, Status } from '../../../../components/ui/Feedback'
 import { Select } from '../../../../components/ui/Fields'
 import { Pagination } from '../../../../components/ui/Pagination'
+import { FadingList } from '../../../../components/ui/FadingList'
+import type { Page } from '../../books/services/bookService'
 import { Badge, Card } from '../../../../components/ui/Surfaces'
 import { ROUTES } from '../../../../constants/routes'
 import { useRequest } from '../../../../hooks/useRequest'
@@ -65,35 +67,36 @@ export function OrderHistory(): ReactNode {
           ]} />
       </div>
       {result.error && <Status state="error" message="Không thể tải đơn hàng." onRetry={result.retry} />}
-      {!data && !result.error && <Status state="loading" message="Đang tải đơn hàng…" />}
-      {data && (
-        <>
-          {!data.content.length && (
-            <Status state="empty" message={status ? 'Không có đơn hàng ở trạng thái này.' : 'Bạn chưa có đơn hàng nào.'} />
-          )}
-          <div className="order-list">
-            {data.content.map((order: OrderSummary): ReactNode => (
-              <Card key={order.id}>
-                <OrderHeader order={order} />
-                <div className="order-row">
-                  <BookCover book={{ title: order.firstTitle, imageUrl: order.firstImageUrl }} />
-                  <div>
-                    <strong>{order.firstTitle}</strong>
-                    <p>{order.itemCount} cuốn</p>
+      <FadingList data={data} error={result.error} loadingMessage="Đang tải đơn hàng…">
+        {(data: Page<OrderSummary>): ReactNode => (
+          <>
+            {!data.content.length && (
+              <Status state="empty" message={status ? 'Không có đơn hàng ở trạng thái này.' : 'Bạn chưa có đơn hàng nào.'} />
+            )}
+            <div className="order-list">
+              {data.content.map((order: OrderSummary): ReactNode => (
+                <Card key={order.id}>
+                  <OrderHeader order={order} />
+                  <div className="order-row">
+                    <BookCover book={{ title: order.firstTitle, imageUrl: order.firstImageUrl }} />
+                    <div>
+                      <strong>{order.firstTitle}</strong>
+                      <p>{order.itemCount} cuốn</p>
+                    </div>
+                    <div className="order-actions">
+                      <strong className="order-total">{formatPrice(order.total)}</strong>
+                      <Link className="btn btn-outline" to={{ pathname: ROUTES.order(order.id), search: params.toString() }}>
+                        Xem chi tiết
+                      </Link>
+                    </div>
                   </div>
-                  <div className="order-actions">
-                    <strong className="order-total">{formatPrice(order.total)}</strong>
-                    <Link className="btn btn-outline" to={{ pathname: ROUTES.order(order.id), search: params.toString() }}>
-                      Xem chi tiết
-                    </Link>
-                  </div>
-                </div>
-              </Card>
-            ))}
-          </div>
-          <Pagination page={page} pageCount={data.totalPages} onChange={changePage} />
-        </>
-      )}
+                </Card>
+              ))}
+            </div>
+            <Pagination page={page} pageCount={data.totalPages} onChange={changePage} />
+          </>
+        )}
+      </FadingList>
     </>
   )
 }
