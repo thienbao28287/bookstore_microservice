@@ -1,4 +1,5 @@
 export const ENDPOINTS = {
+  ADMIN: { STATISTICS: '/api/v1/admin/statistics' },
   PROFILE: '/api/v1/me',
   CHANGE_PASSWORD: '/api/v1/me/password',
   AUTH: {

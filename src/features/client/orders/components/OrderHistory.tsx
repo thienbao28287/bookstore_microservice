@@ -8,25 +8,12 @@ import { Badge, Card } from '../../../../components/ui/Surfaces'
 import { ROUTES } from '../../../../constants/routes'
 import { useRequest } from '../../../../hooks/useRequest'
 import { formatPrice } from '../../../../utils/formatPrice'
+import { statusLabel } from '../../../../utils/orderStatus'
 import { BookCover } from '../../books/components/BookCard'
 import type { OrderItem } from '../../checkout/services/checkoutService'
 import { getOrder, getOrders } from '../services/orderService'
 import type { OrderDetail, OrderSummary } from '../services/orderService'
 import { CancelOrder } from './CancelOrder'
-
-const labels: Record<string, string> = {
-  PENDING: 'Chờ xác nhận',
-  CONFIRMED: 'Đã xác nhận',
-  PROCESSING: 'Đang xử lý',
-  SHIPPING: 'Đang giao',
-  DELIVERED: 'Đã giao',
-  COMPLETED: 'Hoàn thành',
-  CANCELLED: 'Đã hủy',
-}
-
-function statusLabel(status: string): string {
-  return labels[status] ?? status
-}
 
 function OrderHeader({ order }: { order: OrderSummary | OrderDetail }): ReactNode {
   const date = new Date(order.createdAt)
