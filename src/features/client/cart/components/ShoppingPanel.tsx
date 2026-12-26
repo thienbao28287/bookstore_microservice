@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom'
 import { Button } from '../../../../components/ui/Button'
 import { Status, Notice } from '../../../../components/ui/Feedback'
 import { Pagination } from '../../../../components/ui/Pagination'
+import { FadingList } from '../../../../components/ui/FadingList'
+import type { Page } from '../../books/services/bookService'
 import { Modal } from '../../../../components/ui/Surfaces'
 import { ROUTES } from '../../../../constants/routes'
 import { useRequest } from '../../../../hooks/useRequest'
@@ -49,23 +51,24 @@ function FavoritesPanel({ onClose }: { onClose: () => void }): ReactNode {
     <Modal title="Sách yêu thích" onClose={onClose}>
       {error && <Notice tone="error">Không thể xóa sách. Vui lòng thử lại.</Notice>}
       {result.error && <Status state="error" message="Không thể tải dữ liệu." onRetry={result.retry} />}
-      {!data && !result.error && <Status state="loading" message="Đang tải…" />}
-      {data && (
-        <>
-          {!data.content.length && <Status state="empty" message="Bạn chưa có sách yêu thích." />}
-          {data.content.map((item: Favorite): ReactNode => (
-            <div className="cart-line" key={item.id}>
-              <Link to={ROUTES.book(item.id)} onClick={onClose}>{item.title}</Link>
-              <div className="cart-line-controls">
-                <strong>{formatPrice(item.price)}</strong>
-                <Button variant="outline" disabled={removing !== null} loading={removing === item.id}
-                  onClick={(): void => { void remove(item.id) }}>Xóa</Button>
+      <FadingList data={data} error={result.error} loadingMessage="Đang tải…">
+        {(data: Page<Favorite>): ReactNode => (
+          <>
+            {!data.content.length && <Status state="empty" message="Bạn chưa có sách yêu thích." />}
+            {data.content.map((item: Favorite): ReactNode => (
+              <div className="cart-line" key={item.id}>
+                <Link to={ROUTES.book(item.id)} onClick={onClose}>{item.title}</Link>
+                <div className="cart-line-controls">
+                  <strong>{formatPrice(item.price)}</strong>
+                  <Button variant="outline" disabled={removing !== null} loading={removing === item.id}
+                    onClick={(): void => { void remove(item.id) }}>Xóa</Button>
+                </div>
               </div>
-            </div>
-          ))}
-          <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />
-        </>
-      )}
+            ))}
+            <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />
+          </>
+        )}
+      </FadingList>
     </Modal>
   )
 }
