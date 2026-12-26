@@ -46,7 +46,7 @@ export function CheckoutForm({ profile, note, onBack }: CheckoutFormProps): Reac
   })
   const load = useCallback((signal: AbortSignal): Promise<OrderPreview> => previewOrder(code, signal), [code])
   const preview = useRequest(load)
-  const order = preview.data
+  const order = preview.data ?? preview.previous
 
   function unfinished(feature: string): void {
     setToast({ id: Date.now(), message: feature + ' đang trong quá trình hoàn thiện.' })
@@ -69,7 +69,7 @@ export function CheckoutForm({ profile, note, onBack }: CheckoutFormProps): Reac
   }
 
   async function submit(values: CheckoutValues): Promise<void> {
-    if (submitting.current || receipt || !order?.items.length || order.problems.length) return
+    if (submitting.current || receipt || !preview.data || !order?.items.length || order.problems.length) return
     if (order.promotion?.applied === false) return
     submitting.current = true
     try {
@@ -164,7 +164,7 @@ export function CheckoutForm({ profile, note, onBack }: CheckoutFormProps): Reac
         </div>
       </section>
       {order ? (
-        <OrderReview preview={order} code={code} busy={isSubmitting} onApply={applyCode}
+        <OrderReview preview={order} code={code} busy={isSubmitting || !preview.data} onApply={applyCode}
           onBack={back} error={errors.root?.message} />
       ) : (
         <section className="checkout-review">

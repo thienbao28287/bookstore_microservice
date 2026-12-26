@@ -43,7 +43,7 @@ export function OrderReview({ preview, code, busy, onApply, onBack, error }: Ord
   }
 
   return (
-    <section className="checkout-review">
+    <section className="checkout-review" aria-busy={busy}>
       <h2>Đơn hàng ({quantity} cuốn)</h2>
       <div className="checkout-items">
         {preview.items.map((item: OrderItem): ReactNode => (
