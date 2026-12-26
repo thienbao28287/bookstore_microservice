@@ -11,11 +11,12 @@ export function ClientRoutes(): ReactNode {
   const user = useSelector((state: RootState) => state.auth.user);
   const location = useLocation();
   const from: unknown = location.state?.from;
-  const destination =
-    typeof from === "string" && (from === ROUTES.ADMIN ||
-      /^\/(?:books\/\d+(?:\?tab=reviews)?|\?.*|checkout|profile(?:\?mode=password)?|orders(?:\/\d+)?(?:\?.*)?)$/.test(from))
+  const clientDestination =
+    typeof from === "string" &&
+    /^\/(?:books\/\d+(?:\?tab=reviews)?|\?.*|checkout|profile(?:\?mode=password)?|orders(?:\/\d+)?(?:\?.*)?)$/.test(from)
       ? from
       : ROUTES.HOME;
+  const destination = user?.role === "ADMIN" ? ROUTES.ADMIN : clientDestination;
   const storefront = <Storefront />;
   const account = user ? storefront : (
     <Navigate to={ROUTES.LOGIN} state={{ from: location.pathname + location.search }} replace />

@@ -34,6 +34,9 @@ export function LoginForm(): ReactNode {
   return (
     <form className="book-options" onSubmit={handleSubmit(submit)} noValidate>
       <h1>Đăng nhập</h1>
+      {location.state === 'logoutError' && !errors.root && (
+        <Notice tone="warning">Đã đăng xuất trên trình duyệt. Không thể xác nhận với máy chủ.</Notice>
+      )}
       {location.state === 'expired' && !errors.root && (
         <Notice tone="warning">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</Notice>
       )}

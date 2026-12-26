@@ -178,51 +178,20 @@
   }
   .search-submit:hover { color: var(--color-accent); }
   .store-actions { grid-column: 3; grid-row: 1; justify-content: flex-end; font-size: var(--text-small); font-weight: 600; }
-  .store-layout .store-actions .btn, .account-trigger {
+  .store-layout .store-actions .btn {
     width: var(--touch-target);
     height: var(--touch-target);
     border: none;
     font-size: var(--text-body-large);
   }
   .store-actions .btn { padding: var(--space-1); }
-  .store-actions .btn:has(.icon-fill, .cart-count):hover,
-  .account-trigger:hover {
+  .store-actions .btn:has(.icon-fill, .cart-count):hover {
     background: transparent;
     color: var(--color-primary);
   }
 
   .store-actions :not(:hover) > .icon-fill,
   .store-actions :hover > .icon-outline { display: none; }
-  .account-trigger {
-    display: grid;
-    place-items: center;
-    background: transparent;
-    color: var(--color-accent);
-  }
-  .account-positioner { z-index: 50; }
-  .account-menu {
-    display: grid;
-    padding: var(--space-2);
-    border-radius: var(--radius-card);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-floating);
-    font-size: var(--text-small);
-  }
-  .account-menu [role="menuitem"] {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: var(--touch-target);
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-card);
-    color: var(--color-text);
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .account-menu [data-highlighted] {
-    color: var(--color-primary);
-    background: var(--color-mint);
-  }
   .store-actions .btn:has(.cart-count) { position: relative; }
 
   .store-actions .btn:has(.cart-count):not(:hover) path {

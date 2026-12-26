@@ -1,13 +1,7 @@
-import { Menu } from "@base-ui/react/menu";
+import { AccountMenu } from "../../components/layout/AccountMenu";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faMagnifyingGlass,
-  faCartShopping,
-  faHeart as faHeartSolid,
-  faUser,
-  faRightFromBracket,
-} from "@fortawesome/free-solid-svg-icons";
-import { faHeart, faUser as faUserOutline } from "@fortawesome/free-regular-svg-icons";
+import { faCartShopping, faHeart, faHeartOutline, faUser, faUserOutline } from "../../assets/icons";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { useSelector } from "react-redux";
@@ -150,25 +144,7 @@ export function Storefront(): ReactNode {
     </>
   );
   const account = user ? (
-    <Menu.Root modal={false}>
-      <Menu.Trigger className="account-trigger" aria-label="Tài khoản">
-        {accountIcon}
-      </Menu.Trigger>
-      <Menu.Portal>
-        <Menu.Positioner className="account-positioner" align="end" sideOffset={8}>
-          <Menu.Popup className="account-menu">
-            <Menu.LinkItem closeOnClick render={<Link to={ROUTES.PROFILE} />}>
-              <FontAwesomeIcon icon={faUser} />
-              Trang cá nhân
-            </Menu.LinkItem>
-            <Menu.Item onClick={handleLogout}>
-              <FontAwesomeIcon icon={faRightFromBracket} />
-              Đăng xuất
-            </Menu.Item>
-          </Menu.Popup>
-        </Menu.Positioner>
-      </Menu.Portal>
-    </Menu.Root>
+    <AccountMenu icon={accountIcon} onLogout={handleLogout} />
   ) : (
     <Link to={ROUTES.LOGIN} className="account-trigger" aria-label="Đăng nhập" title="Đăng nhập">
       {accountIcon}
@@ -210,8 +186,8 @@ export function Storefront(): ReactNode {
             label="Sách yêu thích"
             onClick={(): void => openPanel("favorites")}
           >
-            <span className="icon-outline"><FontAwesomeIcon icon={faHeart} /></span>
-            <span className="icon-fill"><FontAwesomeIcon icon={faHeartSolid} /></span>
+            <span className="icon-outline"><FontAwesomeIcon icon={faHeartOutline} /></span>
+            <span className="icon-fill"><FontAwesomeIcon icon={faHeart} /></span>
           </Button>
           {account}
           <Button
