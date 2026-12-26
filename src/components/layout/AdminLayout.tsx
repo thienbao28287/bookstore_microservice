@@ -16,7 +16,7 @@ const links = [
   { label: 'Sách', icon: faBook, path: ROUTES.ADMIN_BOOKS },
   { label: 'Tồn kho', icon: faBoxesStacked, path: ROUTES.ADMIN_INVENTORY },
   { label: 'Đơn hàng', icon: faBox, path: ROUTES.ADMIN_ORDERS },
-  { label: 'Khuyến mãi', icon: faTag },
+  { label: 'Khuyến mãi', icon: faTag, path: ROUTES.ADMIN_PROMOTIONS },
   { label: 'Người dùng', icon: faUsers },
 ]
 

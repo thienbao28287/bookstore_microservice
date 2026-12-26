@@ -4,6 +4,7 @@ export const ROUTES = {
   ADMIN_BOOKS: '/admin/books',
   ADMIN_INVENTORY: '/admin/inventory',
   ADMIN_ORDERS: '/admin/orders',
+  ADMIN_PROMOTIONS: '/admin/promotions',
   HOME: '/',
   CHECKOUT: '/checkout',
   PROFILE: '/profile',

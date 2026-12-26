@@ -17,7 +17,8 @@ export function ClientRoutes(): ReactNode {
       ? from
       : ROUTES.HOME;
   const adminDestination = from === ROUTES.ADMIN_CATEGORIES || from === ROUTES.ADMIN_BOOKS ||
-    from === ROUTES.ADMIN_INVENTORY || from === ROUTES.ADMIN_ORDERS ? from : ROUTES.ADMIN;
+    from === ROUTES.ADMIN_INVENTORY || from === ROUTES.ADMIN_ORDERS ||
+    from === ROUTES.ADMIN_PROMOTIONS ? from : ROUTES.ADMIN;
   const destination = user?.role === "ADMIN" ? adminDestination : clientDestination;
   const storefront = <Storefront />;
   const account = user ? storefront : (
