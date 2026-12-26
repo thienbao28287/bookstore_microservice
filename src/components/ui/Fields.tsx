@@ -20,7 +20,7 @@ interface InputProps extends FieldProps {
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'number'
   placeholder?: string
   autoComplete?: string
-  inputMode?: 'numeric'
+  inputMode?: 'numeric' | 'decimal'
 }
 
 // Adapted from https://ui.shadcn.com/docs/components/base/input
