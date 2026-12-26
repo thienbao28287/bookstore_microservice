@@ -2,11 +2,12 @@ import { useCallback } from 'react'
 import type { ReactNode } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Pagination } from '../../../../components/ui/Pagination'
+import { FadingList } from '../../../../components/ui/FadingList'
 import { Status } from '../../../../components/ui/Feedback'
 import { Select } from '../../../../components/ui/Fields'
 import { useRequest } from '../../../../hooks/useRequest'
 import { getBooks, getCollectionBooks } from '../services/bookService'
-import type { Book, Category } from '../services/bookService'
+import type { Book, Category, Page } from '../services/bookService'
 import { BookCard } from './BookCard'
 import { BookFilters } from './BookFilters'
 import type { Filters } from './BookFilters'
@@ -40,7 +41,6 @@ export function BookCatalog({ categories, collections }: CatalogProps): ReactNod
     collectionId ? getCollectionBooks(collectionId, page - 1, 20, signal) : getBooks(request, signal),
   [collectionId, page, request])
   const result = useRequest(load)
-
   function apply(values: Filters): void {
     const next = new URLSearchParams({ sort: values.sort })
     if (values.query.trim()) next.set('q', values.query.trim())
@@ -84,16 +84,17 @@ export function BookCatalog({ categories, collections }: CatalogProps): ReactNod
           )}
         </div>
         {result.error && <Status state="error" message="Không thể tải danh sách sách." onRetry={result.retry} />}
-        {!result.error && !result.data && <Status state="loading" message="Đang tải sách…" />}
-        {result.data && (
-          <>
-            {result.data.content.length === 0 && <Status state="empty" message="Không tìm thấy sách phù hợp." />}
-            <div className="book-grid">
-              {result.data.content.map((book: Book): ReactNode => <BookCard key={book.id} book={book} />)}
-            </div>
-            <Pagination page={page} pageCount={result.data.totalPages} onChange={changePage} />
-          </>
-        )}
+        <FadingList data={result.data} error={result.error} loadingMessage="Đang tải sách…">
+          {(data: Page<Book>): ReactNode => (
+            <>
+              {!data.content.length && <Status state="empty" message="Không tìm thấy sách phù hợp." />}
+              <div className="book-grid">
+                {data.content.map((book: Book): ReactNode => <BookCard key={book.id} book={book} />)}
+              </div>
+              <Pagination page={page} pageCount={data.totalPages} onChange={changePage} />
+            </>
+          )}
+        </FadingList>
       </div>
     </section>
   )
