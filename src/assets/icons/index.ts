@@ -1,5 +1,6 @@
 export {
   faArrowLeft,
+  faBan,
   faBook,
   faBox,
   faCartShopping,
