@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { faBook, faBox, faChartLine, faRightFromBracket, faUserOutline, faUsers } from '../../assets/icons'
+import { faBook, faBox, faChartLine, faRightFromBracket, faUsers } from '../../assets/icons'
 import { faBoxesStacked, faList, faTag } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { Link, NavLink, useNavigate } from 'react-router-dom'
@@ -8,7 +8,6 @@ import logo from '../../assets/images/badun-logo.webp'
 import { ROUTES } from '../../constants/routes'
 import { logout } from '../../features/client/auth/services/authService'
 import { Button } from '../ui/Button'
-import { AccountMenu } from './AccountMenu'
 
 const links = [
   { label: 'Tổng quan', icon: faChartLine, path: ROUTES.ADMIN },
@@ -66,10 +65,7 @@ export function AdminLayout({ title, actions, children }: AdminLayoutProps): Rea
       <main className="admin-body">
         <header className="admin-header">
           <h1>{title}</h1>
-          <div className="admin-controls">
-            {actions}
-            <AccountMenu icon={<FontAwesomeIcon icon={faUserOutline} />} onLogout={handleLogout} />
-          </div>
+          {actions && <div className="admin-controls">{actions}</div>}
         </header>
         {children}
       </main>
