@@ -1,7 +1,6 @@
 import { AccountMenu } from "../../components/layout/AccountMenu";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faCartShopping, faHeart, faHeartOutline, faUser, faUserOutline } from "../../assets/icons";
-import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import { faCartShopping, faHeart, faHeartOutline, faMagnifyingGlass, faUser, faUserOutline } from "../../assets/icons";
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { useSelector } from "react-redux";

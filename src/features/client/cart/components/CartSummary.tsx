@@ -1,5 +1,4 @@
-import { faArrowLeft } from '../../../../assets/icons'
-import { faTrashCan } from '@fortawesome/free-solid-svg-icons'
+import { faArrowLeft, faTrashCan } from '../../../../assets/icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import axios from 'axios'
 import { useLayoutEffect, useRef, useState } from 'react'
