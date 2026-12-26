@@ -63,42 +63,44 @@ export function BookList({ categories, onView, onEdit, onDelete }: ListProps): R
       {data && !data.content.length && <Status state="empty" message="Không tìm thấy sách." />}
       {data && data.content.length > 0 && (
         <>
-          <table className="admin-table book-table" aria-label="Sách">
-            <thead>
-              <tr>
-                <th scope="col">Tên sách</th><th scope="col">Danh mục</th><th scope="col">Giá bán</th>
-                <th scope="col">Tồn kho</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.content.map((book: AdminBook): ReactNode => (
-                <tr key={book.id}>
-                  <th scope="row">
-                    <button type="button" className="admin-book-title" onClick={(): void => onView(book)}>
-                      {book.title}
-                    </button>
-                    <small>{book.author}</small>
-                  </th>
-                  <td>{categories.find((item: SelectOption): boolean => item.value === String(book.categoryId))?.label
-                    ?? 'Chưa phân loại'}</td>
-                  <td><span className="mobile-label">Giá bán</span>{formatPrice(book.price)}</td>
-                  <td><span className="mobile-label">Tồn kho</span>{book.stock}</td>
-                  <td><Badge tone={book.status === 'ACTIVE' ? 'success' : 'neutral'}>{statusLabels[book.status]}</Badge></td>
-                  <td className="admin-row-actions">
-                    <button type="button" aria-label={'Xem ' + book.title} title="Xem chi tiết" onClick={(): void => onView(book)}>
-                      <FontAwesomeIcon icon={faEye} />
-                    </button>
-                    <button type="button" aria-label={'Sửa ' + book.title} title="Sửa sách" onClick={(): void => onEdit(book)}>
-                      <FontAwesomeIcon icon={faPen} />
-                    </button>
-                    <button type="button" aria-label={'Xóa ' + book.title} title="Xóa sách" onClick={(): void => onDelete(book)}>
-                      <FontAwesomeIcon icon={faTrashCan} />
-                    </button>
-                  </td>
+          <div className="admin-table-area">
+            <table className="admin-table book-table" aria-label="Sách">
+              <thead>
+                <tr>
+                  <th scope="col">Tên sách</th><th scope="col">Danh mục</th><th scope="col">Giá bán</th>
+                  <th scope="col">Tồn kho</th><th scope="col">Trạng thái</th><th scope="col">Thao tác</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {data.content.map((book: AdminBook): ReactNode => (
+                  <tr key={book.id}>
+                    <th scope="row">
+                      <button type="button" className="admin-book-title" onClick={(): void => onView(book)}>
+                        {book.title}
+                      </button>
+                      <small>{book.author}</small>
+                    </th>
+                    <td>{categories.find((item: SelectOption): boolean => item.value === String(book.categoryId))?.label
+                      ?? 'Chưa phân loại'}</td>
+                    <td><span className="mobile-label">Giá bán</span>{formatPrice(book.price)}</td>
+                    <td><span className="mobile-label">Tồn kho</span>{book.stock}</td>
+                    <td><Badge tone={book.status === 'ACTIVE' ? 'success' : 'neutral'}>{statusLabels[book.status]}</Badge></td>
+                    <td className="admin-row-actions">
+                      <button type="button" aria-label={'Xem ' + book.title} title="Xem chi tiết" onClick={(): void => onView(book)}>
+                        <FontAwesomeIcon icon={faEye} />
+                      </button>
+                      <button type="button" aria-label={'Sửa ' + book.title} title="Sửa sách" onClick={(): void => onEdit(book)}>
+                        <FontAwesomeIcon icon={faPen} />
+                      </button>
+                      <button type="button" aria-label={'Xóa ' + book.title} title="Xóa sách" onClick={(): void => onDelete(book)}>
+                        <FontAwesomeIcon icon={faTrashCan} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="admin-list-footer">
             <span>{data.totalElements} sách</span>
             <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />

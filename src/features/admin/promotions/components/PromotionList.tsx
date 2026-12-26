@@ -107,7 +107,9 @@ export function PromotionList({ result, page, onPage, onFilter, onEdit, onDelete
       {data && !data.content.length && <Status state="empty" message="Không có khuyến mãi phù hợp." />}
       {data && data.content.length > 0 && (
         <>
-          <PromotionTable rows={data.content} onEdit={onEdit} onDelete={onDelete} />
+          <div className="admin-table-area">
+            <PromotionTable rows={data.content} onEdit={onEdit} onDelete={onDelete} />
+          </div>
           <div className="admin-list-footer">
             <span>{data.totalElements} khuyến mãi</span>
             <Pagination page={page} pageCount={data.totalPages} onChange={onPage} />

@@ -115,7 +115,9 @@ export function UserList(): ReactNode {
       {data && !data.content.length && <Status state="empty" message="Không có người dùng phù hợp." />}
       {data && data.content.length > 0 && (
         <>
-          <UserTable users={data.content} currentId={currentId} onView={setSelected} />
+          <div className="admin-table-area">
+            <UserTable users={data.content} currentId={currentId} onView={setSelected} />
+          </div>
           <div className="admin-list-footer">
             <span>{data.totalElements} tài khoản</span>
             <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />

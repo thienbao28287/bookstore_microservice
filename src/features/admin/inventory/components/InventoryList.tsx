@@ -78,7 +78,9 @@ export function InventoryList({ onSaved }: Props): ReactNode {
       {data && !data.content.length && <Status state="empty" message="Không có sách phù hợp." />}
       {data && data.content.length > 0 && (
         <>
-          <InventoryTable rows={data.content} onEdit={setSelected} />
+          <div className="admin-table-area">
+            <InventoryTable rows={data.content} onEdit={setSelected} />
+          </div>
           <div className="admin-list-footer">
             <span>{data.totalElements} đầu sách</span>
             <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />

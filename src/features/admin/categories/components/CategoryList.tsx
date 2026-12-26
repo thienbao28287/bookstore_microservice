@@ -63,37 +63,39 @@ export function CategoryList({ categories, onEdit, onDelete }: ListProps): React
         <Status state="empty" message={categories.length ? 'Không tìm thấy danh mục phù hợp.' : 'Chưa có danh mục.'} />
       ) : (
         <>
-          <table className="admin-table category-table" aria-label="Danh mục sách">
-            <thead>
-              <tr>
-                <th scope="col">Tên danh mục</th><th scope="col">Mô tả</th><th scope="col">Số sách</th>
-                <th scope="col">Trạng thái</th><th scope="col">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pageItems.map((category: AdminCategory): ReactNode => (
-                <tr key={category.id}>
-                  <th scope="row">{category.name}</th>
-                  <td>{category.description || '—'}</td>
-                  <td><span className="mobile-label">Số sách</span>{category.bookCount}</td>
-                  <td><Badge tone={category.active ? 'success' : 'neutral'}>
-                    {category.active ? 'Đang hiển thị' : 'Đã ẩn'}
-                  </Badge></td>
-                  <td className="admin-row-actions">
-                    <button type="button" aria-label={'Sửa ' + category.name} title="Sửa danh mục"
-                      onClick={(): void => onEdit(category)}>
-                      <FontAwesomeIcon icon={faPen} />
-                    </button>
-                    <button type="button" aria-label={'Xóa ' + category.name} disabled={category.bookCount > 0}
-                      title={category.bookCount > 0 ? 'Danh mục còn sách' : 'Xóa danh mục'}
-                      onClick={(): void => onDelete(category)}>
-                      <FontAwesomeIcon icon={faTrashCan} />
-                    </button>
-                  </td>
+          <div className="admin-table-area">
+            <table className="admin-table category-table" aria-label="Danh mục sách">
+              <thead>
+                <tr>
+                  <th scope="col">Tên danh mục</th><th scope="col">Mô tả</th><th scope="col">Số sách</th>
+                  <th scope="col">Trạng thái</th><th scope="col">Thao tác</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {pageItems.map((category: AdminCategory): ReactNode => (
+                  <tr key={category.id}>
+                    <th scope="row">{category.name}</th>
+                    <td>{category.description || '—'}</td>
+                    <td><span className="mobile-label">Số sách</span>{category.bookCount}</td>
+                    <td><Badge tone={category.active ? 'success' : 'neutral'}>
+                      {category.active ? 'Đang hiển thị' : 'Đã ẩn'}
+                    </Badge></td>
+                    <td className="admin-row-actions">
+                      <button type="button" aria-label={'Sửa ' + category.name} title="Sửa danh mục"
+                        onClick={(): void => onEdit(category)}>
+                        <FontAwesomeIcon icon={faPen} />
+                      </button>
+                      <button type="button" aria-label={'Xóa ' + category.name} disabled={category.bookCount > 0}
+                        title={category.bookCount > 0 ? 'Danh mục còn sách' : 'Xóa danh mục'}
+                        onClick={(): void => onDelete(category)}>
+                        <FontAwesomeIcon icon={faTrashCan} />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <div className="admin-list-footer">
             <p className="category-hint"><FontAwesomeIcon icon={faCircleInfo} /> Chỉ có thể xóa danh mục chưa có sách.</p>
             <Pagination page={page} pageCount={pageCount} onChange={setPage} />

@@ -122,7 +122,9 @@ export function AdminOrderList(): ReactNode {
         {data && !data.content.length && <Status state="empty" message="Không có đơn hàng phù hợp." />}
         {data && data.content.length > 0 && (
           <>
-            <OrderTable rows={data.content} onView={setSelected} />
+            <div className="admin-table-area">
+              <OrderTable rows={data.content} onView={setSelected} />
+            </div>
             <div className="admin-list-footer">
               <span>{data.totalElements} đơn hàng</span>
               <Pagination page={page} pageCount={data.totalPages} onChange={setPage} />
