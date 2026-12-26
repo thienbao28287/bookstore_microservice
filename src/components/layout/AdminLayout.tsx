@@ -17,7 +17,7 @@ const links = [
   { label: 'Tồn kho', icon: faBoxesStacked, path: ROUTES.ADMIN_INVENTORY },
   { label: 'Đơn hàng', icon: faBox, path: ROUTES.ADMIN_ORDERS },
   { label: 'Khuyến mãi', icon: faTag, path: ROUTES.ADMIN_PROMOTIONS },
-  { label: 'Người dùng', icon: faUsers },
+  { label: 'Người dùng', icon: faUsers, path: ROUTES.ADMIN_USERS },
 ]
 
 interface AdminLayoutProps {
